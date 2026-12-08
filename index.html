@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ReadyFOR11 — Irish tax, sorted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Single light brand world (matches the app). Layout: centered column, alternating
+     white / soft sections, one navy stats band, user-made phone mockups (WebP). */
+  :root {
+    --navy: #161935;
+    --green: #0EC965;
+    --red: #C90E0E;
+    --ink: #1F2225;
+    --muted: #6B7480;
+    --bg: #FFFFFF;
+    --soft: #F4F6FA;
+    --line: #E2E7EB;
+    --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  h1, h2, h3 { text-wrap: balance; margin: 0; color: var(--navy); letter-spacing: -0.02em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-size: 14px; font-weight: 600; color: var(--green);
+    letter-spacing: 0.04em; margin-bottom: 12px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 52px; padding: 0 26px; border-radius: 999px; border: 0;
+    background: var(--green); color: #fff; font-family: var(--display);
+    font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none;
+    white-space: nowrap; transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: translateY(1px); }
+  .btn-navy { background: var(--navy); }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 6px; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 2px; font-weight: 800; font-size: 22px; color: #fff; letter-spacing: -0.02em; }
+  .brand .dot { color: var(--green); }
+  .brand-logo { height: 26px; width: auto; display: block; }
+  .foot .brand-logo { height: 20px; }
+  .nav .btn { height: 42px; padding: 0 20px; font-size: 15px; }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 7vw, 68px); font-weight: 800; line-height: 1.02; }
+  .rotator { display: grid; }
+  .rotate-line {
+    grid-area: 1 / 1; opacity: 0;
+    transform: translateY(-10px) scale(1.04);
+    filter: blur(12px);
+    transition: opacity .38s ease, transform .38s ease, filter .38s ease;
+    pointer-events: none; will-change: opacity, filter, transform;
+  }
+  .rotate-line.is-active {
+    opacity: 1; transform: translateY(0) scale(1); filter: blur(0);
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rotate-line { transform: none; filter: none; transition: opacity .3s ease; }
+    .rotate-line.is-active { transform: none; filter: none; }
+  }
+
+  /* Scroll reveal (progressive enhancement: hides only when JS is on) */
+  .js .reveal {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1), filter .7s ease;
+    will-change: opacity, transform, filter;
+  }
+  .js .reveal.blur { filter: blur(10px); }
+  .js .reveal.in { opacity: 1; transform: none; filter: blur(0); }
+  .js .reveal.from-right { transform: translateX(48px); }
+  .js .reveal.from-right.in { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { transition: opacity .35s ease; transform: none; filter: none; }
+    .js .reveal.from-right { transform: none; }
+  }
+  .hero .sub { margin-top: 20px; font-size: 19px; color: var(--muted); max-width: 30ch; }
+  .signup { display: flex; gap: 10px; margin-top: 28px; max-width: 440px; flex-wrap: wrap; }
+  .signup input {
+    flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 18px;
+    border: 1.5px solid var(--line); border-radius: 999px; font-family: var(--display);
+    font-size: 16px; color: var(--ink); background: #fff;
+  }
+  .signup input:focus { border-color: var(--navy); outline: none; }
+  .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .ok { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--green); display: none; }
+
+  /* Phone mockup (user-made WebP, transparent background) */
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone-img {
+    width: 300px; max-width: 78vw; height: auto; display: block;
+    filter: drop-shadow(0 30px 60px rgba(22,25,53,0.22));
+  }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .soft { background: var(--soft); }
+  .lead { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; line-height: 1.08; max-width: 18ch; }
+  .body { margin-top: 18px; font-size: 18px; color: var(--muted); max-width: 60ch; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+  /* Stats band */
+  .stats { background: var(--navy); color: #fff; }
+  .stats h2 { color: #fff; font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin: 0 auto 40px; max-width: 20ch; text-align: center; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .stat .num { font-size: clamp(34px, 5vw, 52px); font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat .cap { margin-top: 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: rgba(255,255,255,0.72); text-transform: uppercase; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .step .n { width: 40px; height: 40px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .step h3 { font-size: 20px; font-weight: 700; }
+  .step p { margin-top: 10px; color: var(--muted); font-size: 16px; }
+
+  /* Pricing */
+  .price-card { background: #fff; border: 1.5px solid var(--line); border-radius: 24px; padding: 34px; max-width: 460px; margin: 36px auto 0; text-align: center; box-shadow: 0 20px 50px rgba(22,25,53,0.08); }
+  .price-card .big { font-size: 44px; font-weight: 800; color: var(--navy); }
+  .price-card .big small { font-size: 18px; font-weight: 500; color: var(--muted); }
+  .price-card .alt { margin-top: 6px; color: var(--muted); font-size: 16px; }
+  .price-card ul { list-style: none; padding: 0; margin: 22px 0 0; text-align: left; display: grid; gap: 12px; }
+  .price-card li { display: flex; gap: 10px; font-size: 16px; }
+  .price-card li::before { content: "✓"; color: var(--green); font-weight: 800; }
+
+  /* CTA */
+  .cta { background: var(--navy); color: #fff; text-align: center; }
+  .cta h2 { color: #fff; font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; }
+  .cta p { margin-top: 14px; color: rgba(255,255,255,0.78); font-size: 18px; }
+  .cta .signup { margin: 28px auto 0; justify-content: center; }
+  .cta .signup input { background: #fff; border-color: transparent; }
+
+  /* Footer */
+  footer { background: #0b0d1c; color: rgba(255,255,255,0.7); padding: 40px 0; font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: #fff; }
+  .foot .links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .hero-grid, .split { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 24px; }
+    .hero .sub { max-width: none; }
+    .phone-wrap { order: 0; margin: 14px 0 0; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" />
+    <a href="#join" class="btn">Join the waitlist</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="rotator" aria-label="Your tax, sorted all year.">
+        <span class="rotate-line is-active">Your tax, sorted all year.</span>
+        <span class="rotate-line">Stop guessing your tax bill.</span>
+        <span class="rotate-line">Be ready for Form&nbsp;11.</span>
+      </h1>
+      <p class="sub">Your daily income and expense notebook. It works out your Irish tax as you go and keeps your Form&nbsp;11 ready for October.</p>
+      <form class="signup" data-waitlist>
+        <input type="email" required placeholder="you@example.com" aria-label="Your email" id="email-hero" />
+        <button type="submit" class="btn">Join the waitlist</button>
+      </form>
+      <p class="ok" data-ok>You're on the list. We'll email you the moment we launch.</p>
+      <p class="note">Launching soon on iPhone and Android. No spam — one email when we go live. <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Privacy Policy</a>.</p>
+    </div>
+    <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
+      <img class="phone-img" src="home.webp" width="979" height="2000" alt="ReadyFOR11 home screen showing tax due and daily log" />
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow reveal">Dreading October?</div>
+    <h2 class="lead reveal blur" style="transition-delay:.08s">A year of receipts in a shoebox, and no idea what you owe.</h2>
+    <p class="body reveal" style="transition-delay:.16s">Every October, hundreds of thousands of self-employed people in Ireland face Form 11 with a box of receipts and a surprise bill. ReadyFOR11 turns the whole thing into a 30-second daily habit, so the figure is never a shock.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <h2 class="reveal blur">Ready all year, not just in October.</h2>
+    <div class="stat-grid">
+      <div class="stat reveal" style="transition-delay:.1s"><div class="num">30s</div><div class="cap">To close your day</div></div>
+      <div class="stat reveal" style="transition-delay:.2s"><div class="num">3</div><div class="cap">Taxes worked out live</div></div>
+      <div class="stat reveal" style="transition-delay:.3s"><div class="num">6&nbsp;yrs</div><div class="cap">Records kept, as Revenue requires</div></div>
+      <div class="stat reveal" style="transition-delay:.4s"><div class="num">€0</div><div class="cap">Surprise in October</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">How does it work?</div>
+    <h2 class="lead reveal blur">Close your day in 30 seconds.</h2>
+    <div class="steps">
+      <div class="step reveal from-right" style="transition-delay:.1s">
+        <div class="n">1</div>
+        <h3>Log your day</h3>
+        <p>Income, expenses, and a photo of the receipt. One tap for a day off, sick, or holiday.</p>
+      </div>
+      <div class="step reveal from-right" style="transition-delay:.25s">
+        <div class="n">2</div>
+        <h3>Watch your tax</h3>
+        <p>Income Tax, USC and PRSI update live, all year, so you always know what to set aside.</p>
+      </div>
+      <div class="step reveal from-right" style="transition-delay:.4s">
+        <div class="n">3</div>
+        <h3>File with confidence</h3>
+        <p>Your year is organised and ready for Form 11 on ROS, or to hand straight to your accountant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAX LIVE -->
+<section class="soft">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow reveal">Know what you'll owe</div>
+      <h2 class="lead reveal blur">See your tax, live, all year.</h2>
+      <p class="body reveal" style="transition-delay:.16s">ReadyFOR11 estimates your Income Tax, USC and PRSI from your own entries, using Ireland's published tax rates. No more waiting until October to find out. Honest about its limits, too: if you have a PAYE job or a spouse with income, it tells you clearly what the estimate covers.</p>
+    </div>
+    <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
+      <img class="phone-img" src="reports.webp" width="979" height="2000" alt="ReadyFOR11 tax breakdown: Income Tax, USC and PRSI" />
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Built for Ireland</div>
+    <h2 class="lead reveal blur">Your records, kept safe for years.</h2>
+    <p class="body reveal" style="transition-delay:.16s">Every entry and receipt is stored securely in the cloud and kept for the six years Revenue requires. Change your phone and nothing is lost. Built in Ireland, GDPR-compliant, and you can delete your account and all your data at any time.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="soft">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow reveal">Simple pricing</div>
+    <h2 class="lead reveal blur" style="margin:0 auto">Try it free, then one small price.</h2>
+    <div class="price-card reveal" style="transition-delay:.12s">
+      <div class="big">€89.99<small> / year</small></div>
+      <div class="alt">or €8.99 / month</div>
+      <ul>
+        <li>14 days free — the whole app, no limits</li>
+        <li>Daily income &amp; expense tracking</li>
+        <li>Live tax estimate: Income Tax, USC, PRSI</li>
+        <li>Photo receipts, kept for 6 years</li>
+        <li>Everything ready for your Form 11</li>
+      </ul>
+      <a href="#join" class="btn btn-navy" style="margin-top:26px;width:100%">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / JOIN -->
+<section class="cta" id="join">
+  <div class="wrap">
+    <h2 class="reveal blur">Be first in.</h2>
+    <p class="reveal" style="transition-delay:.1s">Join the waitlist and get early access the day we launch.</p>
+    <form class="signup reveal" data-waitlist style="transition-delay:.2s">
+      <input type="email" required placeholder="you@example.com" aria-label="Your email" id="email-cta" />
+      <button type="submit" class="btn">Join the waitlist</button>
+    </form>
+    <p class="ok" data-ok style="color:#fff">You're on the list. We'll email you the moment we launch.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" />
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@readyfor11.ie">support@readyfor11.ie</a>
+    </div>
+    <div>© 2026 ReadyFOR11 · Made in Ireland</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script>
+  // Hero headline: fade through three phrases.
+  (function () {
+    var lines = document.querySelectorAll('.rotate-line');
+    if (lines.length < 2) return;
+    var i = 0, OUT = 380;
+    setInterval(function () {
+      lines[i].classList.remove('is-active');
+      var next = (i + 1) % lines.length;
+      setTimeout(function () { lines[next].classList.add('is-active'); }, OUT);
+      i = next;
+    }, 2500);
+  })();
+
+  // Scroll reveal.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || !els.length) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle('in', e.isIntersecting);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Waitlist form → Supabase (public key; RLS allows insert only). On the live
+  // site it saves the email; in previews it just confirms.
+  (function () {
+    var SUPABASE_URL = 'https://wxewhlscnxsxmtsnzlpj.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_hF87CtakUnCEzVbVuJEXLw_1mz6YE7D';
+    var LIVE = /(^|\.)readyfor11\.ie$/.test(location.hostname) || /\.github\.io$/.test(location.hostname);
+    var sb = (LIVE && window.supabase && window.supabase.createClient)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    async function save(email) {
+      if (!sb) return true; // preview → optimistic confirm
+      try {
+        var res = await sb.from('waitlist').insert({ email: email, source: 'landing' });
+        if (res.error && res.error.code !== '23505') { console.error(res.error); return false; }
+        return true;
+      } catch (err) { console.error(err); return false; }
+    }
+
+    document.querySelectorAll('form[data-waitlist]').forEach(function (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var input = form.querySelector('input[type=email]');
+        if (!input || !input.value) return;
+        var btn = form.querySelector('button');
+        var ok = form.parentElement.querySelector('[data-ok]');
+        if (btn) btn.disabled = true;
+        var saved = await save(input.value.trim());
+        if (btn) btn.disabled = false;
+        if (!ok) return;
+        if (saved) {
+          ok.textContent = "You're on the list. We'll email you the moment we launch.";
+          ok.style.color = '';
+          ok.style.display = 'block';
+          form.reset();
+        } else {
+          ok.textContent = "That didn't save — please check your connection and try again.";
+          ok.style.color = '#ff6b6b';
+          ok.style.display = 'block';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
