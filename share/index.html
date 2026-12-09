@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="/fonts.css" />
 <style>
 /* VOICE: calm, exact bookkeeping; an accountant should trust every figure at a glance.
-   IDEA: the year-end statement a client hands over; months open into days, days into entries.
-   PICTURE: the navy "Form 11 figures" ledger: real ROS line numbers, each with a Copy button.
+   IDEA: the year-end statement a client hands over, with a numbered receipt folder beside it.
+   PICTURE: the navy "Form 11 figures" ledger, and a receipts gallery where every photo has its number.
    COLOUR+TYPE: ReadyFOR11 brand (navy, green, red for money out), Inter with tabular figures.
-   LAYOUT: navy sticky header, summary cards, Form 11 ledger, equipment, months → days → entries. */
+   LAYOUT: navy header, tabs Records | Receipts; records = cards, Form 11, equipment, months → days. */
 :root{--navy:#161935;--green:#0EC965;--green-ink:#08924A;--red:#C90E0E;--amber:#9A5B00;
   --ink:#1F2225;--muted:#6B7480;--bg:#F4F6FA;--card:#fff;--line:#E2E7EB;
   --green-dim:rgba(14,201,101,.11);--red-dim:rgba(201,14,14,.07);--amber-dim:rgba(232,150,20,.16);
@@ -23,7 +23,7 @@ html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{margin:0;color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
-button{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .muted{color:var(--muted)}
@@ -38,8 +38,10 @@ button{font:inherit;color:inherit}
 .ava{width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--navy);display:grid;place-items:center;font-size:12px;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:filter .12s,transform .12s}
 .btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default;filter:none;transform:none}
 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 .btn.soft{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.navy{background:var(--navy)}
 .btn svg{flex:none}
 
 /* Password gate */
@@ -51,7 +53,7 @@ button{font:inherit;color:inherit}
 .gcard label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:8px}
 .pwrow{position:relative}
 .pwrow input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 76px 0 16px;font:600 17px var(--font);letter-spacing:.06em;color:var(--navy);background:#fff}
-.pwrow input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--green-dim)}
+.pwrow input:focus,.field:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--green-dim)}
 .eye{position:absolute;right:6px;top:6px;height:42px;padding:0 12px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;border-radius:10px}
 .err{min-height:22px;color:var(--red);font-size:14px;margin:8px 0 6px}
 .gcard .btn{width:100%;height:52px;font-size:16px}
@@ -65,7 +67,13 @@ main{max-width:1100px;margin:0 auto;padding:36px 24px 72px}
 .year{background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
 .sample{display:inline-block;margin-top:14px;font-size:13px;color:var(--amber);background:var(--amber-dim);border-radius:999px;padding:4px 12px}
 
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:22px}
+.tab{height:42px;padding:0 20px;border-radius:999px;border:0;background:none;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.tab .cnt{font-size:12px;background:var(--bg);color:var(--muted);border-radius:999px;padding:1px 8px}
+.tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.16);color:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
 .c.hl{background:var(--navy);border-color:var(--navy)}
 .c .k{font-size:13px;font-weight:600;color:var(--muted)}
@@ -102,8 +110,22 @@ tr:last-child td{border-bottom:0}
 th.a,td.a{text-align:right}
 .eq table{margin-top:12px}
 
-.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:38px 0 14px}
-.mhead h2{font-size:22px;font-weight:700}
+/* Search fields (records + receipts) */
+.field{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-weight:500;background:#fff;color:var(--ink)}
+.search{position:relative;flex:1 1 240px}
+.search .field{width:100%;padding-left:40px}
+.search svg{position:absolute;left:13px;top:13px;color:var(--muted);pointer-events:none}
+select.field{padding-right:10px;cursor:pointer}
+
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:38px 0 14px}
+.mhead h2{font-size:22px;font-weight:700;margin-right:auto}
+.mhead .search{flex:0 1 300px}
+.res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 10px;margin-bottom:12px}
+.res .rhint{padding:10px 12px 4px;font-size:14px;color:var(--muted)}
+.res tr{cursor:pointer}
+.res tbody tr:hover td{background:#FAFBFC}
+.go{font-size:12px;font-weight:600;color:var(--green-ink);white-space:nowrap}
+
 .mon{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
 .mh{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:16px;padding:18px 22px;background:none;border:0;cursor:pointer;text-align:left}
 .mh:hover{background:#FAFBFC}
@@ -119,7 +141,6 @@ th.a,td.a{text-align:right}
 .stats{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 22px;background:var(--bg);font-size:13px;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600}
 .dw{border-top:1px solid var(--line)}
-.dw:first-of-type{border-top:0}
 .day{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 110px 20px;align-items:center;gap:10px;padding:13px 22px;background:none;border:0;cursor:pointer;text-align:left}
 .day:hover{background:#FAFBFC}
 .dd{font-weight:600;color:var(--navy)}
@@ -127,41 +148,72 @@ th.a,td.a{text-align:right}
 .chip.open{background:var(--amber-dim);color:var(--amber)}
 .mini{display:none;font-size:13px;color:var(--muted);margin-top:2px}
 .dcol{text-align:right;font-size:14px}
+.dash{color:#A3ABB4}
 .dents{display:none;padding:0 22px 14px}
 .dw.open .dents{display:block}
 .dents table{background:var(--bg);border-radius:12px;overflow:hidden;table-layout:fixed}
-.dents th:nth-child(1){width:38%}.dents th:nth-child(2){width:32%}.dents th:nth-child(3){width:14%}.dents th:nth-child(4){width:16%}
-.dash{color:#A3ABB4}
-.pyes{display:none}
+.dents th:nth-child(1){width:36%}.dents th:nth-child(2){width:30%}.dents th:nth-child(3){width:18%}.dents th:nth-child(4){width:16%}
 .dents td{border-bottom:1px solid #E9EDF1}
 .cat{display:inline-block;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-.rc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:12px;font-weight:600;cursor:pointer}
+.rc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rc:hover{border-color:var(--green)}
 .none{font-size:12px;color:#A3ABB4}
+.pno{display:none}
 .amt.in{color:var(--green-ink)}.amt.out{color:var(--red)}.amt.as{color:var(--navy)}
+tr.hit td{animation:hit 2.2s ease}
+@keyframes hit{0%,45%{background:var(--amber-dim)}100%{background:transparent}}
+
+/* Receipts gallery */
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.gbar select.field{flex:0 1 190px}
+.gsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.gcount{margin:14px 0 12px;font-size:14px;color:var(--muted)}
+.gcount b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.rcard{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 10px 12px;cursor:pointer}
+.rcard:hover{border-color:var(--green)}
+.rcard .th{background:var(--bg);border-radius:10px;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;padding:8px}
+.rcard .th svg,.rcard .th img{width:100%;height:100%;object-fit:contain;display:block}
+.rno{align-self:flex-start;font-size:12px;font-weight:700;color:var(--navy);background:var(--green-dim);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.rdesc{font-size:14px;font-weight:600;color:var(--navy);line-height:1.3}
+.rmeta{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}
+.rmeta .amt{color:var(--red);font-weight:600}
+.rcat{font-size:12px;color:var(--muted)}
+.tick{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(22,25,53,.35);display:none;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.selmode .tick{display:grid}
+.rcard[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 3px var(--green-dim)}
+.rcard[aria-pressed="true"] .tick{background:var(--green)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);background:#fff;border:1.5px dashed var(--line);border-radius:16px}
 
 .foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* Receipt viewer + toast */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(22,25,53,.55);display:grid;place-items:center;padding:20px}
-.sheet{background:#fff;border-radius:22px;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow:auto;padding:20px}
+.sheet{background:#fff;border-radius:22px;width:100%;max-width:460px;max-height:calc(100vh - 40px);overflow:auto;padding:20px}
 .sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .sheet h3{margin:0;font-size:17px;color:var(--navy)}
 .x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .photo{margin-top:14px;background:var(--bg);border-radius:14px;padding:16px;display:grid;place-items:center}
-.photo svg{width:100%;max-width:260px;height:auto;display:block}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--navy);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(22,25,53,.25)}
+.photo svg,.photo img{width:100%;max-width:280px;height:auto;display:block}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.vbar .pos{font-size:13px;color:var(--muted)}
+.vbar .btn{height:38px;padding:0 14px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--navy);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(22,25,53,.25);max-width:calc(100vw - 32px);text-align:center}
+
+#pr{display:none}
 
 @media (max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.f11grid{grid-template-columns:1fr}}
 @media (max-width:640px){
   .top .in{padding:0 16px}.logo{height:22px}
-  .who span:last-child,.btn .lbl{display:none}.btn{padding:0 12px}
+  .who span:last-child,.btn .lbl{display:none}.top .btn{padding:0 12px}
   main{padding:26px 16px 56px}
+  .tabs{display:flex}.tab{flex:1;justify-content:center;padding:0 10px}
   .f11{padding:22px 18px}.box{padding:20px 16px}
   .mh{padding:16px;gap:10px}.mname{display:block;margin:0 0 6px}
   .day{grid-template-columns:minmax(0,1fr) auto 20px;padding:12px 16px}
   .day .dcol.io{display:none}.mini{display:block}
   .stats{padding:12px 16px}.dents{padding:0 10px 12px}
+  .mhead .search{flex:1 1 100%}
   table{font-size:14px}
   .rows thead{display:none}
   .rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px;border-bottom:1px solid #E9EDF1}
@@ -169,14 +221,17 @@ th.a,td.a{text-align:right}
   .rows td{border:0;padding:0}
   .rows .t{grid-area:1/1;font-weight:500}.rows .a{grid-area:1/2}
   .rows .m{grid-area:2/1;align-self:center}.rows .rcpt{grid-area:2/2;justify-self:end}
+  .rows .dte{grid-area:3/1;font-size:12px;color:var(--muted)}.rows .gotd{display:none}
   .rows td:empty{display:none}
   .eq .rows tr{padding:12px 0}
-  .cat{white-space:normal}
+  .gbar select.field{flex:1 1 140px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
-@media (prefers-reduced-motion:reduce){.chev,.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.chev,.btn{transition:none}tr.hit td{animation:none;background:var(--amber-dim)}}
 
-/* Print / Save as PDF: white paper, no buttons, every month and day open
-   (renderAll fills them before printing), receipts listed as text, not photos. */
+/* Print / Save as PDF.
+   Records: white paper, no buttons, every month and day open (renderAll fills them),
+   receipts shown by number. Receipts (body.pr-mode): only #pr, two receipts per A4 page. */
 .plogo{display:none;font-weight:800;font-size:20px;color:var(--navy);letter-spacing:-.02em}
 .plogo b{color:var(--green-ink);font-weight:800}
 @page{size:A4;margin:14mm 12mm 16mm}
@@ -186,7 +241,8 @@ th.a,td.a{text-align:right}
   body{font-size:10pt}
   .top{position:static;background:none;border-bottom:2px solid var(--navy)}
   .top .in{height:auto;padding:0 0 8px;max-width:none}
-  .logo,.acts,.sample,#all,.chev,.toast,.ov,.copy,.gate,.mini{display:none!important}
+  .logo,.acts,.sample,.tabs,#v-rcp,#all,.search,.res,.chev,.toast,.ov,.copy,.gate,.mini,.rc,.none{display:none!important}
+  #months,#v-rec{display:block!important}
   .plogo{display:block}
   main{padding:14px 0 0;max-width:none}
   .phead h1{font-size:22pt}
@@ -216,13 +272,22 @@ th.a,td.a{text-align:right}
   .day{padding:7px 0 3px;grid-template-columns:minmax(0,1fr) 90px 90px 90px;break-after:avoid}
   .dents{padding:0 0 6px}
   .dents table{background:none;border-radius:0}
+  .dents thead{display:none}
   .dents th,.dents td{padding:3px 8px;font-size:9pt}
   .cat{border:0;background:none;padding:0;font-size:8.5pt}
-  .rc,.none{display:none!important}
-  .pyes{display:inline}
-  .dents thead{display:none}
+  .pno{display:inline;font-variant-numeric:tabular-nums}
   tr{break-inside:avoid}
   .foot{margin-top:20px;break-inside:avoid}
+
+  body.pr-mode .top,body.pr-mode main{display:none!important}
+  body.pr-mode #pr{display:block}
+  .prp{height:262mm;display:grid;grid-template-rows:1fr 1fr;gap:8mm;break-after:page}
+  .prp:last-child{break-after:auto}
+  .pri{margin:0;border:1px solid var(--line);border-radius:4mm;padding:5mm;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .primg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .primg svg,.primg img{height:100%;width:auto;max-width:100%;object-fit:contain}
+  .pri figcaption{font-size:10pt;margin-top:3mm;display:flex;justify-content:space-between;gap:4mm}
+  .pri figcaption b{color:var(--navy)}
 }
 </style>
 </head>
@@ -269,34 +334,67 @@ th.a,td.a{text-align:right}
     <span class="year" id="pyear"></span>
   </div>
   <span class="sample">Sample data for this preview. The live page shows the account owner's real records.</span>
-
-  <div class="cards" id="cards"></div>
-  <div class="facts" id="facts"></div>
-
-  <section class="f11" aria-labelledby="f11h">
-    <h2 id="f11h">Figures by Form 11 line</h2>
-    <p class="lead">Totals of every record below, grouped the way ROS asks for them. Copy a figure straight into Form 11.</p>
-    <div class="f11grid" id="f11"></div>
-    <p class="note">Equipment is not included here: see the list below for capital allowances (line 114). Figures are records entered by the account owner; please review before filing.</p>
-  </section>
-
-  <section class="box eq" aria-labelledby="eqh">
-    <h2 id="eqh">Equipment</h2>
-    <p class="lead">Items bought to use for years. Not counted in expenses; use them for capital allowances (line 114).</p>
-    <table class="rows" id="eqt"></table>
-  </section>
-
-  <div class="mhead">
-    <h2>Month by month</h2>
-    <button class="btn soft" id="all" type="button">Expand all</button>
+  <div></div>
+  <div class="tabs" role="tablist" aria-label="View">
+    <button class="tab" id="t-rec" role="tab" aria-selected="true" aria-controls="v-rec" type="button">Records</button>
+    <button class="tab" id="t-rcp" role="tab" aria-selected="false" aria-controls="v-rcp" type="button">Receipts <span class="cnt" id="rcount"></span></button>
   </div>
-  <div id="months"></div>
+
+  <div id="v-rec" role="tabpanel" aria-labelledby="t-rec">
+    <div class="cards" id="cards"></div>
+    <div class="facts" id="facts"></div>
+
+    <section class="f11" aria-labelledby="f11h">
+      <h2 id="f11h">Figures by Form 11 line</h2>
+      <p class="lead">Totals of every record below, grouped the way ROS asks for them. Copy a figure straight into Form 11.</p>
+      <div class="f11grid" id="f11"></div>
+      <p class="note">Equipment is not included here: see the list below for capital allowances (line 114). Figures are records entered by the account owner; please review before filing.</p>
+    </section>
+
+    <section class="box eq" aria-labelledby="eqh">
+      <h2 id="eqh">Equipment</h2>
+      <p class="lead">Items bought to use for years. Not counted in expenses; use them for capital allowances (line 114).</p>
+      <table class="rows" id="eqt"></table>
+    </section>
+
+    <div class="mhead">
+      <h2>Month by month</h2>
+      <label class="search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="field" id="rq" type="search" placeholder="Search records, R-26-0014, 45.00" aria-label="Search records" autocomplete="off" />
+      </label>
+      <button class="btn soft" id="all" type="button">Expand all</button>
+    </div>
+    <div class="res" id="results" hidden></div>
+    <div id="months"></div>
+  </div>
+
+  <div id="v-rcp" role="tabpanel" aria-labelledby="t-rcp" hidden>
+    <div class="gbar">
+      <label class="search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="field" id="gq" type="search" placeholder="Number, shop, amount or category" aria-label="Search receipts" autocomplete="off" />
+      </label>
+      <select class="field" id="gm" aria-label="Month"></select>
+      <select class="field" id="gc" aria-label="Category"></select>
+      <button class="btn soft" id="gsel" type="button">Select to print</button>
+    </div>
+    <div class="gsel" id="gselbar" hidden>
+      <button class="btn" id="gprint" type="button" disabled>Print selected</button>
+      <button class="btn soft" id="gall" type="button">Select all shown</button>
+      <button class="btn soft" id="gnone" type="button">Cancel</button>
+    </div>
+    <p class="gcount" id="gcount" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
 
   <footer class="foot">
     <span>Shared privately through ReadyFOR11 by the account owner. Please don't forward this link.</span>
     <span>readyfor11.ie</span>
   </footer>
 </main>
+
+<div id="pr" aria-hidden="true"></div>
 
 <div class="ov" id="ov" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rch">
@@ -305,6 +403,17 @@ th.a,td.a{text-align:right}
       <button class="x" id="rcx" type="button" aria-label="Close"><svg width="14" height="14" fill="none" stroke="#161935" stroke-width="2.2" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
     </div>
     <div class="photo" id="rcp"></div>
+    <div class="vbar">
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn soft" id="vprev" type="button" aria-label="Previous receipt">‹</button>
+        <span class="pos num" id="vpos"></span>
+        <button class="btn soft" id="vnext" type="button" aria-label="Next receipt">›</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn soft" id="vdl" type="button">Download</button>
+        <button class="btn navy" id="vprint" type="button">Print</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -316,7 +425,7 @@ const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 const money = (cents) => eur.format(cents / 100);
 const signed = (cents) => (cents < 0 ? '−' : '') + money(Math.abs(cents));
-const pad = (n) => String(n).padStart(2, '0');
+const pad = (n, w = 2) => String(n).padStart(w, '0');
 const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parse = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmtDay = (k) => parse(k).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -338,9 +447,12 @@ const LINES = [
 ];
 const CAT_LINE = {};
 LINES.forEach((l) => (l.cats || []).forEach((c) => (CAT_LINE[c] = l.line)));
-const lineOf = (e) => (e.type === 'income' ? '128' : CAT_LINE[e.category] || '143');
+const lineOf = (e) => (e.type === 'income' ? '128' : e.isAsset ? '114' : CAT_LINE[e.category] || '143');
+const titleOf = (e) => e.note || (e.type === 'income' ? 'Cash payment' : e.category || 'Expense');
+const catLabel = (e) => (e.type === 'income' ? 'Income · 128' : e.isAsset ? 'Equipment · 114' : `${e.category || 'Other'} · ${lineOf(e)}`);
 
 // ── Sample data (same shape the server will return in step 3) ──
+// receiptNo: permanent per-year number, given once when the photo is uploaded ("R-26-0001").
 function sample() {
   let s = 20261209;
   const r = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -368,6 +480,13 @@ function sample() {
     if (r() < 0.24) { const [c, nm, a, b] = pick(pool); add('expense', between(a, b), nm, c, false, r() < 0.82); }
     days.push({ date: k, status: 'worked', confirmed: d < closedBefore });
   }
+  const seq = {};
+  for (const e of entries) {
+    if (!e.receipt) { e.receiptNo = null; continue; }
+    const yy = e.date.slice(2, 4);
+    seq[yy] = (seq[yy] || 0) + 1;
+    e.receiptNo = `R-${yy}-${pad(seq[yy], 4)}`;
+  }
   return { owner: { firstName: 'Aoife', lastName: 'Murphy' }, period: { from: '2026-01-01', to: '2026-12-31', label: 'Tax year 2026' }, expiresAt: '2027-01-08', recordsTo: '2026-12-09', entries, days };
 }
 
@@ -377,40 +496,58 @@ function build(data) {
   // Chronological; inside a day income first, then expenses (stable keeps entry order).
   const all = data.entries.map((e) => ({ ...e, c: Math.round(e.amount * 100) }))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.type === b.type ? 0 : a.type === 'income' ? -1 : 1)));
+  for (const e of all) e.h = [e.receiptNo || '', titleOf(e), e.category || '', e.type, lineOf(e), (e.c / 100).toFixed(2), money(e.c), fmtLong(e.date), fmtDay(e.date)].join(' ').toLowerCase();
   const byId = new Map(all.map((e) => [e.id, e]));
   const inc = all.filter((e) => e.type === 'income');
   const exp = all.filter((e) => e.type === 'expense' && !e.isAsset);
   const eq = all.filter((e) => e.type === 'expense' && e.isAsset);
+  const rcp = all.filter((e) => e.receiptNo).sort((a, b) => (a.receiptNo < b.receiptNo ? -1 : 1));
   const status = new Map(data.days.map((d) => [d.date, d]));
   const months = new Map();
   for (const e of all) {
-    const [y, m] = e.date.split('-').map(Number);
-    const mk = `${y}-${pad(m)}`;
-    if (!months.has(mk)) months.set(mk, { y, m: m - 1, key: mk, days: new Map() });
+    const mk = e.date.slice(0, 7);
+    if (!months.has(mk)) months.set(mk, { y: +mk.slice(0, 4), m: +mk.slice(5) - 1, key: mk, days: new Map() });
     const mo = months.get(mk);
     if (!mo.days.has(e.date)) mo.days.set(e.date, []);
     mo.days.get(e.date).push(e);
   }
-  return { data, all, byId, inc, exp, eq, status, months: [...months.values()].sort((a, b) => (a.key < b.key ? -1 : 1)) };
+  return { data, all, byId, inc, exp, eq, rcp, status, months: [...months.values()].sort((a, b) => (a.key < b.key ? -1 : 1)) };
+}
+
+// Search: every word must appear. "R-26-14" / "r2614" are read as "R-26-0014"; "€1,149" as "1149".
+function matcher(raw) {
+  const terms = raw.toLowerCase().trim().split(/\s+/).filter(Boolean).map((t) => {
+    const rn = t.match(/^r-?(\d{2})-?(\d{1,4})$/);
+    if (rn) return `r-${rn[1]}-${pad(rn[2], 4)}`;
+    return /^[€\d.,]+$/.test(t) ? t.replace(/[€,]/g, '') : t;
+  });
+  return (e) => terms.every((t) => e.h.includes(t));
 }
 
 // ── Render: header, summary, Form 11, equipment ──
+const receiptCell = (e) => (e.receiptNo
+  ? `<button class="rc" type="button" data-id="${esc(e.id)}"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>${esc(e.receiptNo)}</button><span class="pno">${esc(e.receiptNo)}</span>`
+  : (e.type === 'income' ? '' : '<span class="none">No receipt</span><span class="pno">—</span>'));
+const inOut = (cents, sign, cls) => (cents ? `<span class="${cls}">${sign}${money(cents)}</span>` : '<span class="dash">—</span>');
+const chev = () => `<svg class="chev" width="14" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg>`;
+
 function renderTop() {
-  const { data, inc, exp, eq, all } = M;
+  const { data, inc, exp, eq, all, rcp } = M;
   const o = data.owner, name = `${o.firstName} ${o.lastName}`.trim();
   $('#ava').textContent = ((o.firstName[0] || '') + (o.lastName[0] || '')).toUpperCase();
   $('#whoname').textContent = name;
   $('#pyear').textContent = data.period.label;
   $('#psub').textContent = `${name} · ${fmtLong(data.period.from)} – ${fmtLong(data.period.to)} · records up to ${fmtLong(data.recordsTo)}`;
+  $('#rcount').textContent = rcp.length;
   const ti = sum(inc), te = sum(exp), tq = sum(eq);
   $('#cards').innerHTML = `
     <div class="c"><div class="k">Income</div><div class="v g num">${money(ti)}</div><div class="s">${inc.length} income records</div></div>
     <div class="c"><div class="k">Expenses</div><div class="v r num">${money(te)}</div><div class="s">Excluding equipment</div></div>
     <div class="c hl"><div class="k">Net profit</div><div class="v num">${signed(ti - te)}</div><div class="s">Before capital allowances</div></div>
     <div class="c"><div class="k">Equipment</div><div class="v n num">${money(tq)}</div><div class="s">${eq.length} ${eq.length === 1 ? 'item' : 'items'} · line 114</div></div>`;
-  const worked = M.data.days.filter((d) => d.status === 'worked').length;
+  const worked = data.days.filter((d) => d.status === 'worked').length;
   const ex = all.filter((e) => e.type === 'expense');
-  $('#facts').innerHTML = `<span>Days worked <b>${worked}</b></span><span>Receipts attached <b>${ex.filter((e) => e.receipt).length} of ${ex.length}</b> expenses</span><span>Link expires <b>${esc(fmtLong(data.expiresAt))}</b></span>`;
+  $('#facts').innerHTML = `<span>Days worked <b>${worked}</b></span><span>Receipts attached <b>${rcp.length} of ${ex.length}</b> expenses</span><span>Link expires <b>${esc(fmtLong(data.expiresAt))}</b></span>`;
 
   $('#f11').innerHTML = LINES.map((l) => {
     const rows = l.income ? inc : exp.filter((e) => lineOf(e) === l.line);
@@ -423,16 +560,9 @@ function renderTop() {
   }).join('');
 
   $('#eqt').innerHTML = eq.length
-    ? `<thead><tr><th>Date</th><th>Item</th><th>Receipt</th><th class="a">Cost</th></tr></thead><tbody>${eq.map((e) => `<tr><td class="m num muted">${esc(fmtLong(e.date))}</td><td class="t">${esc(e.note || 'Equipment')}</td><td class="rcpt">${receiptCell(e)}</td><td class="a num">${money(e.c)}</td></tr>`).join('')}</tbody>`
+    ? `<thead><tr><th>Date</th><th>Item</th><th>Receipt</th><th class="a">Cost</th></tr></thead><tbody>${eq.map((e) => `<tr><td class="m num muted">${esc(fmtLong(e.date))}</td><td class="t">${esc(titleOf(e))}</td><td class="rcpt">${receiptCell(e)}</td><td class="a num">${money(e.c)}</td></tr>`).join('')}</tbody>`
     : `<tbody><tr><td class="muted">No equipment recorded in this period.</td></tr></tbody>`;
 }
-
-// Screen: button that opens the photo. Paper (print CSS): plain "Yes" / "No".
-const receiptCell = (e) => (e.receipt
-  ? `<button class="rc" type="button" data-id="${esc(e.id)}"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Receipt</button><span class="pyes">Yes</span>`
-  : `<span class="none">No receipt</span><span class="pyes">No</span>`);
-// Day totals: a dash instead of "+€0.00" / "−€0.00".
-const inOut = (cents, sign, cls) => (cents ? `<span class="${cls}">${sign}${money(cents)}</span>` : '<span class="dash">—</span>');
 
 // ── Months → days → entries ──
 function renderMonths() {
@@ -444,18 +574,16 @@ function renderMonths() {
       <span class="mnet num${ti - te < 0 ? ' r' : ''}">${signed(ti - te)} net</span>${chev()}</button><div class="mbody"></div></div>`;
   }).join('');
 }
-const chev = () => `<svg class="chev" width="14" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg>`;
 
 function monthBody(mo) {
   const inMonth = M.data.days.filter((d) => d.date.startsWith(mo.key));
   const worked = inMonth.filter((d) => d.status === 'worked').length;
-  const off = inMonth.length - worked;
   const list = [...mo.days.entries()];
   const dayInc = list.map(([, es]) => sum(es.filter((e) => e.type === 'income')));
   const ti = dayInc.reduce((a, b) => a + b, 0), withInc = dayInc.filter((v) => v > 0).length;
   const ex = list.flatMap(([, es]) => es.filter((e) => e.type === 'expense'));
-  const stats = `<div class="stats"><span>Days worked <b>${worked}</b></span><span>Days off <b>${off}</b></span><span>Best day <b class="num">${money(Math.max(0, ...dayInc))}</b></span><span>Daily average <b class="num">${money(withInc ? Math.round(ti / withInc) : 0)}</b></span><span>Receipts <b>${ex.filter((e) => e.receipt).length} / ${ex.length}</b></span></div>`;
-  const rows = list.map(([date, es]) => {
+  const stats = `<div class="stats"><span>Days worked <b>${worked}</b></span><span>Days off <b>${inMonth.length - worked}</b></span><span>Best day <b class="num">${money(Math.max(0, ...dayInc))}</b></span><span>Daily average <b class="num">${money(withInc ? Math.round(ti / withInc) : 0)}</b></span><span>Receipts <b>${ex.filter((e) => e.receiptNo).length} / ${ex.length}</b></span></div>`;
+  return stats + list.map(([date, es]) => {
     const di = sum(es.filter((e) => e.type === 'income')), de = sum(es.filter((e) => e.type === 'expense' && !e.isAsset));
     const st = M.status.get(date);
     const chip = st && st.status === 'worked' && !st.confirmed ? '<span class="chip open">Not closed</span>' : '';
@@ -463,18 +591,16 @@ function monthBody(mo) {
       <span><span class="dd">${esc(fmtDay(date))}</span>${chip}<span class="mini num">${inOut(di, '+', 'g')} · ${inOut(de, '−', 'r')}</span></span>
       <span class="dcol io num">${inOut(di, '+', 'g')}</span><span class="dcol io num">${inOut(de, '−', 'r')}</span><span class="dcol num" style="font-weight:600">${signed(di - de)}</span>${chev()}</button><div class="dents"></div></div>`;
   }).join('');
-  return stats + rows;
 }
 
+const amountCell = (e) => {
+  const cls = e.type === 'income' ? 'in' : e.isAsset ? 'as' : 'out';
+  return `<td class="a num amt ${cls}">${e.type === 'income' ? '+' : '−'}${money(e.c)}</td>`;
+};
 function dayEntries(date) {
   const es = M.months.find((mo) => date.startsWith(mo.key)).days.get(date);
-  return `<table class="rows"><thead><tr><th>Description</th><th>Category</th><th>Receipt</th><th class="a">Amount</th></tr></thead><tbody>${es.map((e) => {
-    const title = e.note || (e.type === 'income' ? 'Cash payment' : e.category || 'Expense');
-    const cat = e.type === 'income' ? 'Income · 128' : e.isAsset ? 'Equipment · 114' : `${e.category || 'Other'} · ${lineOf(e)}`;
-    const cls = e.type === 'income' ? 'in' : e.isAsset ? 'as' : 'out';
-    const sign = e.type === 'income' ? '+' : '−';
-    return `<tr><td class="t">${esc(title)}</td><td class="m"><span class="cat">${esc(cat)}</span></td><td class="rcpt">${e.type === 'income' ? '' : receiptCell(e)}</td><td class="a num amt ${cls}">${sign}${money(e.c)}</td></tr>`;
-  }).join('')}</tbody></table>`;
+  return `<table class="rows"><thead><tr><th>Description</th><th>Category</th><th>Receipt</th><th class="a">Amount</th></tr></thead><tbody>${es.map((e) =>
+    `<tr data-id="${esc(e.id)}"><td class="t">${esc(titleOf(e))}</td><td class="m"><span class="cat">${esc(catLabel(e))}</span></td><td class="rcpt">${receiptCell(e)}</td>${amountCell(e)}</tr>`).join('')}</tbody></table>`;
 }
 
 function toggleMonth(mon, force) {
@@ -484,34 +610,198 @@ function toggleMonth(mon, force) {
   mon.classList.toggle('open', open);
   mon.querySelector('.mh').setAttribute('aria-expanded', String(open));
 }
+function toggleDay(dw, force) {
+  const box = dw.querySelector('.dents'), open = force ?? !dw.classList.contains('open');
+  if (open && !box.innerHTML) box.innerHTML = dayEntries(dw.dataset.d);
+  dw.classList.toggle('open', open);
+  dw.querySelector('.day').setAttribute('aria-expanded', String(open));
+}
 
-// ── Receipt viewer (sample image; live page shows the real photo) ──
-function receiptSVG(e) {
+// ── Records search: flat list of matches; a click jumps to the entry inside its day ──
+const RESULT_CAP = 200;
+function searchRecords(q) {
+  const on = !!q.trim();
+  $('#results').hidden = !on;
+  $('#months').hidden = on;
+  $('#all').hidden = on;
+  if (!on) return;
+  const hits = M.all.filter(matcher(q));
+  const shown = hits.slice(0, RESULT_CAP);
+  $('#results').innerHTML = `<p class="rhint">${hits.length ? `${hits.length} ${hits.length === 1 ? 'record' : 'records'} found${hits.length > RESULT_CAP ? `, showing the first ${RESULT_CAP}` : ''}. Click a row to see it in its day.` : 'Nothing found. Try a shop, client, amount (45.00) or receipt number (R-26-0014).'}</p>${shown.length ? `<table class="rows"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Receipt</th><th class="a">Amount</th><th class="gotd"></th></tr></thead><tbody>${shown.map((e) =>
+    `<tr data-id="${esc(e.id)}"><td class="dte num">${esc(fmtLong(e.date))}</td><td class="t">${esc(titleOf(e))}</td><td class="m"><span class="cat">${esc(catLabel(e))}</span></td><td class="rcpt">${receiptCell(e)}</td>${amountCell(e)}<td class="gotd"><span class="go">Show →</span></td></tr>`).join('')}</tbody></table>` : ''}`;
+}
+function jumpTo(id) {
+  const e = M.byId.get(id); if (!e) return;
+  $('#rq').value = '';
+  searchRecords('');
+  const i = M.months.findIndex((mo) => e.date.startsWith(mo.key));
+  const mon = document.querySelector(`.mon[data-i="${i}"]`);
+  toggleMonth(mon, true);
+  const dw = mon.querySelector(`.dw[data-d="${e.date}"]`);
+  toggleDay(dw, true);
+  const tr = dw.querySelector(`tr[data-id="${CSS.escape(id)}"]`);
+  tr.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  tr.classList.remove('hit'); void tr.offsetWidth; tr.classList.add('hit');
+}
+
+// ── Receipts gallery ──
+const G = { q: '', m: '', c: '', sel: new Set(), selMode: false, list: [], ready: false };
+function setupGallery() {
+  const months = [...new Set(M.rcp.map((e) => e.date.slice(0, 7)))].sort();
+  $('#gm').innerHTML = `<option value="">All months</option>` + months.map((k) => `<option value="${k}">${esc(monthName(+k.slice(0, 4), +k.slice(5) - 1))}</option>`).join('');
+  const cats = [...new Set(M.rcp.map(catLabel))].sort();
+  $('#gc').innerHTML = `<option value="">All categories</option>` + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  G.ready = true;
+}
+function renderGallery() {
+  if (!G.ready) setupGallery();
+  const m = matcher(G.q);
+  G.list = M.rcp.filter((e) => (!G.m || e.date.startsWith(G.m)) && (!G.c || catLabel(e) === G.c) && m(e));
+  $('#grid').classList.toggle('selmode', G.selMode);
+  $('#gcount').innerHTML = `Showing <b>${G.list.length}</b> of ${M.rcp.length} receipts${G.selMode ? ` · <b>${G.sel.size}</b> selected` : ''}`;
+  $('#grid').innerHTML = G.list.length ? G.list.map((e) => `<button class="rcard" type="button" data-id="${esc(e.id)}"${G.selMode ? ` aria-pressed="${G.sel.has(e.id)}"` : ''}>
+      <span class="th">${receiptImage(e)}</span>
+      <span class="tick"><svg width="14" height="14" fill="none" stroke="#fff" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>
+      <span class="rno">${esc(e.receiptNo)}</span>
+      <span class="rdesc">${esc(titleOf(e))}</span>
+      <span class="rmeta"><span class="num">${esc(fmtLong(e.date))}</span><span class="amt num">${money(e.c)}</span></span>
+      <span class="rcat">${esc(catLabel(e))}</span></button>`).join('')
+    : `<div class="empty" style="grid-column:1/-1">No receipts match. Clear the search or pick "All months".</div>`;
+  $('#gprint').disabled = !G.sel.size;
+  $('#gprint').textContent = G.sel.size ? `Print selected (${G.sel.size})` : 'Print selected';
+}
+function setSelMode(on) {
+  G.selMode = on;
+  if (!on) G.sel.clear();
+  $('#gselbar').hidden = !on;
+  $('#gsel').hidden = on;
+  renderGallery();
+}
+
+// Sample photo. The live page shows the real photo (<img> from a short-lived link).
+function receiptImage(e) {
   const lines = [0, 1, 2, 3].map((i) => `<rect x="34" y="${128 + i * 22}" width="${120 - i * 14}" height="8" rx="4" fill="#D9DEE4"/><rect x="${196 - (i % 2) * 8}" y="${128 + i * 22}" width="${30 + (i % 2) * 8}" height="8" rx="4" fill="#D9DEE4"/>`).join('');
-  return `<svg viewBox="0 0 260 340" role="img" aria-label="Receipt image">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" role="img" aria-label="Receipt image">
     <path d="M14 8h232v312l-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8z" fill="#fff" stroke="#E2E7EB"/>
-    <text x="130" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#161935">${esc((e.note || e.category || 'Receipt').split(' — ').pop().toUpperCase())}</text>
+    <text x="130" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#161935">${esc(titleOf(e).split(' — ').pop().toUpperCase().slice(0, 24))}</text>
     <text x="130" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#6B7480">${esc(fmtLong(e.date))}</text>
     <line x1="34" y1="100" x2="226" y2="100" stroke="#C9D0D8" stroke-dasharray="4 4"/>${lines}
     <line x1="34" y1="232" x2="226" y2="232" stroke="#C9D0D8" stroke-dasharray="4 4"/>
     <text x="34" y="262" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#161935">TOTAL</text>
     <text x="226" y="262" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#161935">${esc(money(e.c))}</text>
-    <text x="130" y="296" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#A3ABB4">Sample image · live page shows the photo</text></svg>`;
+    <text x="130" y="296" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#A3ABB4">Sample image</text></svg>`;
 }
-let lastFocus = null;
-function openReceipt(id, from) {
-  const e = M.byId.get(id); if (!e) return;
-  lastFocus = from;
-  $('#rch').textContent = e.note || e.category || 'Receipt';
-  $('#rcs').textContent = `${fmtLong(e.date)} · ${money(e.c)}${e.category ? ' · ' + e.category : ''}`;
-  $('#rcp').innerHTML = receiptSVG(e);
+
+// ── Receipt viewer: prev/next through the list it was opened from ──
+const V = { list: [], i: 0, from: null };
+function openViewer(list, id, from) {
+  V.list = list.length ? list : [id];
+  V.i = Math.max(0, V.list.indexOf(id));
+  V.from = from;
+  showViewer();
   $('#ov').hidden = false;
   $('#rcx').focus();
 }
-function closeReceipt() { $('#ov').hidden = true; if (lastFocus) lastFocus.focus(); }
+function showViewer() {
+  const e = M.byId.get(V.list[V.i]);
+  $('#rch').textContent = `${e.receiptNo} · ${titleOf(e)}`;
+  $('#rcs').textContent = `${fmtLong(e.date)} · ${money(e.c)} · ${catLabel(e)}`;
+  $('#rcp').innerHTML = receiptImage(e);
+  $('#vpos').textContent = V.list.length > 1 ? `${V.i + 1} of ${V.list.length}` : '';
+  $('#vprev').disabled = V.i === 0;
+  $('#vnext').disabled = V.i === V.list.length - 1;
+}
+function step(d) { const n = V.i + d; if (n >= 0 && n < V.list.length) { V.i = n; showViewer(); } }
+function closeViewer() { $('#ov').hidden = true; if (V.from) V.from.focus(); }
+const receiptIds = () => M.rcp.map((e) => e.id);
 
 let toastT = 0;
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2800); }
+
+// ── Print ──
+function renderAll() {
+  if (!M) return;
+  document.querySelectorAll('.mon').forEach((mon) => {
+    const body = mon.querySelector('.mbody');
+    if (!body.innerHTML) body.innerHTML = monthBody(M.months[+mon.dataset.i]);
+    mon.querySelectorAll('.dw').forEach((dw) => {
+      const box = dw.querySelector('.dents');
+      if (!box.innerHTML) box.innerHTML = dayEntries(dw.dataset.d);
+    });
+  });
+}
+const fileBase = (what = '') => {
+  const o = M.data.owner;
+  return `ReadyFOR11 ${what} ${M.data.period.label} ${o.firstName} ${o.lastName}`.replace(/[\\/:*?"<>|#%]+/g, '').trim().replace(/\s+/g, '-');
+};
+let pageTitle = document.title;
+window.addEventListener('beforeprint', () => {
+  if (!M) return;
+  pageTitle = document.title;
+  if (document.body.classList.contains('pr-mode')) return;
+  renderAll();
+  document.title = fileBase();
+});
+window.addEventListener('afterprint', () => {
+  document.title = pageTitle;
+  document.body.classList.remove('pr-mode');
+  $('#pr').innerHTML = '';
+});
+function printReport() {
+  renderAll();
+  try { window.print(); } catch { toast('Printing is blocked here. Use your browser menu: File → Print.'); }
+}
+// Two receipts per A4 page, each with its number, date, description and amount.
+function printReceipts(ids) {
+  const es = ids.map((id) => M.byId.get(id)).filter(Boolean).sort((a, b) => (a.receiptNo < b.receiptNo ? -1 : 1));
+  const pages = [];
+  for (let i = 0; i < es.length; i += 2) pages.push(es.slice(i, i + 2));
+  $('#pr').innerHTML = pages.map((p) => `<section class="prp">${p.map((e) => `<figure class="pri"><div class="primg">${receiptImage(e)}</div>
+    <figcaption><span><b>${esc(e.receiptNo)}</b> · ${esc(fmtLong(e.date))} · ${esc(titleOf(e))}<br><span class="muted">${esc(catLabel(e))}</span></span><b class="num">${money(e.c)}</b></figcaption></figure>`).join('')}</section>`).join('');
+  document.body.classList.add('pr-mode');
+  document.title = fileBase(es.length === 1 ? es[0].receiptNo : 'Receipts');
+  try { window.print(); } catch { document.body.classList.remove('pr-mode'); toast('Printing is blocked here. Use your browser menu: File → Print.'); }
+}
+
+// ── CSV ──
+// Text cells that start like a formula (= + - @) get a leading ' so Excel shows them as text
+// instead of running them (CSV injection: notes are typed by the account owner).
+const csvCell = (v) => {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+function buildCSV() {
+  const head = ['Date', 'Type', 'Description', 'Category', 'Form 11 line', 'In (EUR)', 'Out (EUR)', 'Receipt no.'];
+  const rows = M.all.map((e) => {
+    const inc = e.type === 'income';
+    const amt = (e.c / 100).toFixed(2);
+    return [e.date, inc ? 'Income' : e.isAsset ? 'Equipment' : 'Expense', titleOf(e), inc ? '' : e.category || '', lineOf(e), inc ? amt : '', inc ? '' : amt, e.receiptNo || ''];
+  });
+  // BOM: Excel opens UTF-8 (Gráinne, €) correctly only with it.
+  return '﻿' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+// ── Tabs ──
+let tab = 'rec';
+function setTab(t) {
+  tab = t;
+  $('#t-rec').setAttribute('aria-selected', String(t === 'rec'));
+  $('#t-rcp').setAttribute('aria-selected', String(t === 'rcp'));
+  $('#v-rec').hidden = t !== 'rec';
+  $('#v-rcp').hidden = t !== 'rcp';
+  if (t === 'rcp') renderGallery();
+}
 
 // ── Events ──
 $('#gexp').textContent = fmtLong('2027-01-08');
@@ -531,20 +821,25 @@ $('#gform').addEventListener('submit', (ev) => {
   $('#acts').hidden = false;
   window.scrollTo(0, 0);
 });
+$('#t-rec').addEventListener('click', () => setTab('rec'));
+$('#t-rcp').addEventListener('click', () => setTab('rcp'));
 $('#months').addEventListener('click', (ev) => {
   const rc = ev.target.closest('.rc');
-  if (rc) { openReceipt(rc.dataset.id, rc); return; }
+  if (rc) { openViewer(receiptIds(), rc.dataset.id, rc); return; }
   const mh = ev.target.closest('.mh');
   if (mh) { toggleMonth(mh.parentElement); return; }
   const day = ev.target.closest('.day');
-  if (day) {
-    const dw = day.parentElement, box = dw.querySelector('.dents'), open = !dw.classList.contains('open');
-    if (open && !box.innerHTML) box.innerHTML = dayEntries(dw.dataset.d);
-    dw.classList.toggle('open', open);
-    day.setAttribute('aria-expanded', String(open));
-  }
+  if (day) toggleDay(day.parentElement);
 });
-$('#eqt').addEventListener('click', (ev) => { const rc = ev.target.closest('.rc'); if (rc) openReceipt(rc.dataset.id, rc); });
+$('#eqt').addEventListener('click', (ev) => { const rc = ev.target.closest('.rc'); if (rc) openViewer(receiptIds(), rc.dataset.id, rc); });
+let rqT = 0;
+$('#rq').addEventListener('input', () => { clearTimeout(rqT); rqT = setTimeout(() => searchRecords($('#rq').value), 120); });
+$('#results').addEventListener('click', (ev) => {
+  const rc = ev.target.closest('.rc');
+  if (rc) { openViewer(receiptIds(), rc.dataset.id, rc); return; }
+  const tr = ev.target.closest('tr[data-id]');
+  if (tr) jumpTo(tr.dataset.id);
+});
 $('#all').addEventListener('click', () => {
   const mons = [...document.querySelectorAll('.mon')];
   const openAll = mons.some((m) => !m.classList.contains('open'));
@@ -559,76 +854,57 @@ $('#f11').addEventListener('click', async (ev) => {
     setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
   } catch { toast('Copy was blocked here. Select the figure and copy it.'); }
 });
-// ── Print / Save as PDF ──
-// Paper needs every month and day: fill bodies that were never opened (print CSS shows them).
-function renderAll() {
-  if (!M) return;
-  document.querySelectorAll('.mon').forEach((mon) => {
-    const body = mon.querySelector('.mbody');
-    if (!body.innerHTML) body.innerHTML = monthBody(M.months[+mon.dataset.i]);
-    mon.querySelectorAll('.dw').forEach((dw) => {
-      const box = dw.querySelector('.dents');
-      if (!box.innerHTML) box.innerHTML = dayEntries(dw.dataset.d);
-    });
-  });
-}
-// "ReadyFOR11_Tax-year-2026_Aoife-Murphy": PDF name (browsers take document.title) and CSV name.
-const fileBase = () => {
-  const o = M.data.owner;
-  return `ReadyFOR11 ${M.data.period.label} ${o.firstName} ${o.lastName}`.replace(/[\\/:*?"<>|#%]+/g, '').trim().replace(/\s+/g, '-');
-};
-let pageTitle = document.title;
-window.addEventListener('beforeprint', () => { if (!M) return; renderAll(); pageTitle = document.title; document.title = fileBase(); });
-window.addEventListener('afterprint', () => { document.title = pageTitle; });
-$('#print').addEventListener('click', () => {
-  renderAll();
-  try { window.print(); } catch { toast('Printing is blocked here. Use your browser menu: File → Print.'); }
+
+let gqT = 0;
+$('#gq').addEventListener('input', () => { clearTimeout(gqT); gqT = setTimeout(() => { G.q = $('#gq').value; renderGallery(); }, 120); });
+$('#gm').addEventListener('change', () => { G.m = $('#gm').value; renderGallery(); });
+$('#gc').addEventListener('change', () => { G.c = $('#gc').value; renderGallery(); });
+$('#gsel').addEventListener('click', () => setSelMode(true));
+$('#gnone').addEventListener('click', () => setSelMode(false));
+$('#gall').addEventListener('click', () => { G.list.forEach((e) => G.sel.add(e.id)); renderGallery(); });
+$('#gprint').addEventListener('click', () => { if (G.sel.size) printReceipts([...G.sel]); });
+$('#grid').addEventListener('click', (ev) => {
+  const card = ev.target.closest('.rcard'); if (!card) return;
+  const id = card.dataset.id;
+  if (G.selMode) {
+    if (G.sel.has(id)) G.sel.delete(id); else G.sel.add(id);
+    card.setAttribute('aria-pressed', String(G.sel.has(id)));
+    $('#gcount').innerHTML = `Showing <b>${G.list.length}</b> of ${M.rcp.length} receipts · <b>${G.sel.size}</b> selected`;
+    $('#gprint').disabled = !G.sel.size;
+    $('#gprint').textContent = G.sel.size ? `Print selected (${G.sel.size})` : 'Print selected';
+    return;
+  }
+  openViewer(G.list.map((e) => e.id), id, card);
 });
 
-// ── CSV ──
-// Text cells that start like a formula (= + - @) get a leading ' so Excel shows them as text
-// instead of running them (CSV injection: notes are typed by the account owner).
-const csvCell = (v) => {
-  let s = String(v ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
-function buildCSV() {
-  const head = ['Date', 'Type', 'Description', 'Category', 'Form 11 line', 'In (EUR)', 'Out (EUR)', 'Receipt'];
-  const rows = M.all.map((e) => {
-    const inc = e.type === 'income';
-    const amt = (e.c / 100).toFixed(2);
-    return [
-      e.date,
-      inc ? 'Income' : e.isAsset ? 'Equipment' : 'Expense',
-      e.note || (inc ? 'Cash payment' : e.category || 'Expense'),
-      inc ? '' : e.category || '',
-      inc ? '128' : e.isAsset ? '114' : lineOf(e),
-      inc ? amt : '',
-      inc ? '' : amt,
-      inc ? '' : e.receipt ? 'Yes' : 'No',
-    ];
-  });
-  // BOM: Excel opens UTF-8 (Gráinne, €) correctly only with it.
-  return '﻿' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
-}
+$('#print').addEventListener('click', () => {
+  if (!M) return;
+  if (tab === 'rec') { printReport(); return; }
+  if (G.sel.size) { printReceipts([...G.sel]); return; }
+  if (!G.selMode) setSelMode(true);
+  toast('Tick the receipts you want to print, then press Print selected.');
+});
 $('#csv').addEventListener('click', () => {
   if (!M) return;
-  try {
-    const url = URL.createObjectURL(new Blob([buildCSV()], { type: 'text/csv;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileBase() + '.csv';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast('CSV file downloaded');
-  } catch { toast('Download was blocked here.'); }
+  try { download(new Blob([buildCSV()], { type: 'text/csv;charset=utf-8' }), fileBase() + '.csv'); toast('CSV file downloaded'); }
+  catch { toast('Download was blocked here.'); }
 });
-$('#rcx').addEventListener('click', closeReceipt);
-$('#ov').addEventListener('click', (ev) => { if (ev.target === $('#ov')) closeReceipt(); });
-document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('#ov').hidden) closeReceipt(); });
+
+$('#rcx').addEventListener('click', closeViewer);
+$('#vprev').addEventListener('click', () => step(-1));
+$('#vnext').addEventListener('click', () => step(1));
+$('#vprint').addEventListener('click', () => { const id = V.list[V.i]; closeViewer(); printReceipts([id]); });
+$('#vdl').addEventListener('click', () => {
+  const e = M.byId.get(V.list[V.i]);
+  try { download(new Blob([receiptImage(e)], { type: 'image/svg+xml' }), `${e.receiptNo}.svg`); } catch { toast('Download was blocked here.'); }
+});
+$('#ov').addEventListener('click', (ev) => { if (ev.target === $('#ov')) closeViewer(); });
+document.addEventListener('keydown', (ev) => {
+  if ($('#ov').hidden) return;
+  if (ev.key === 'Escape') closeViewer();
+  else if (ev.key === 'ArrowLeft') step(-1);
+  else if (ev.key === 'ArrowRight') step(1);
+});
 }
 </script>
 </body>
