@@ -43,6 +43,7 @@ button,input,select{font:inherit;color:inherit}
 .btn.soft{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.navy{background:var(--navy)}
 .btn svg{flex:none}
+a.btn{text-decoration:none}
 
 /* Password gate */
 .gate{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:40px 16px}
@@ -58,6 +59,8 @@ button,input,select{font:inherit;color:inherit}
 .err{min-height:22px;color:var(--red);font-size:14px;margin:8px 0 6px}
 .gcard .btn{width:100%;height:52px;font-size:16px}
 .gcard .small{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+.gone .lock{background:var(--red-dim)}
+.gone .lead{margin-bottom:0}
 
 /* Report */
 main{max-width:1100px;margin:0 auto;padding:36px 24px 72px}
@@ -65,7 +68,6 @@ main{max-width:1100px;margin:0 auto;padding:36px 24px 72px}
 .phead h1{font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1.05}
 .phead .sub{color:var(--muted);margin-top:8px}
 .year{background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
-.sample{display:inline-block;margin-top:14px;font-size:13px;color:var(--amber);background:var(--amber-dim);border-radius:999px;padding:4px 12px}
 
 .tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:22px}
 .tab{height:42px;padding:0 20px;border-radius:999px;border:0;background:none;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -194,7 +196,13 @@ tr.hit td{animation:hit 2.2s ease}
 .sheet h3{margin:0;font-size:17px;color:var(--navy)}
 .x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .photo{margin-top:14px;background:var(--bg);border-radius:14px;padding:16px;display:grid;place-items:center}
-.photo svg,.photo img{width:100%;max-width:280px;height:auto;display:block}
+.photo svg{width:100%;max-width:280px;height:auto;display:block}
+.photo img{width:auto;max-width:100%;max-height:68vh;height:auto;display:block;border-radius:6px}
+.pdft{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;color:var(--navy);font-weight:600;font-size:13px;text-align:center}
+.rcard .th .pdft svg{width:44px;height:auto}
+.photo .pdft{padding:28px 0}
+.photo .pdft svg{width:64px;max-width:none}
+.noimg{color:var(--muted);font-size:13px;text-align:center}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
 .vbar .pos{font-size:13px;color:var(--muted)}
 .vbar .btn{height:38px;padding:0 14px;font-size:13px}
@@ -241,7 +249,7 @@ tr.hit td{animation:hit 2.2s ease}
   body{font-size:10pt}
   .top{position:static;background:none;border-bottom:2px solid var(--navy)}
   .top .in{height:auto;padding:0 0 8px;max-width:none}
-  .logo,.acts,.sample,.tabs,#v-rcp,#all,.search,.res,.chev,.toast,.ov,.copy,.gate,.mini,.rc,.none{display:none!important}
+  .logo,.acts,.tabs,#v-rcp,#all,.search,.res,.chev,.toast,.ov,.copy,.gate,.mini,.rc,.none{display:none!important}
   #months,#v-rec{display:block!important}
   .plogo{display:block}
   main{padding:14px 0 0;max-width:none}
@@ -286,6 +294,7 @@ tr.hit td{animation:hit 2.2s ease}
   .pri{margin:0;border:1px solid var(--line);border-radius:4mm;padding:5mm;display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .primg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
   .primg svg,.primg img{height:100%;width:auto;max-width:100%;object-fit:contain}
+  .primg .pdft svg{height:auto;width:18mm}
   .pri figcaption{font-size:10pt;margin-top:3mm;display:flex;justify-content:space-between;gap:4mm}
   .pri figcaption b{color:var(--navy)}
 }
@@ -321,8 +330,13 @@ tr.hit td{animation:hit 2.2s ease}
     </div>
     <p class="err" id="gerr" role="alert"></p>
     <button class="btn" type="submit">Open records</button>
-    <p class="small">This link expires on <b id="gexp"></b>.<br />Preview: any password opens the sample.</p>
+    <p class="small">Don't have the password? Ask the person who sent you this link.</p>
   </form>
+  <div class="gcard gone" id="gone" hidden>
+    <div class="lock"><svg width="24" height="24" fill="none" stroke="#C90E0E" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h1>Link not available</h1>
+    <p class="lead">This link has expired, was deleted by the account owner, or was blocked after too many wrong passwords. Ask them to send you a new link.</p>
+  </div>
 </section>
 
 <main id="report" hidden>
@@ -333,7 +347,6 @@ tr.hit td{animation:hit 2.2s ease}
     </div>
     <span class="year" id="pyear"></span>
   </div>
-  <span class="sample">Sample data for this preview. The live page shows the account owner's real records.</span>
   <div></div>
   <div class="tabs" role="tablist" aria-label="View">
     <button class="tab" id="t-rec" role="tab" aria-selected="true" aria-controls="v-rec" type="button">Records</button>
@@ -451,50 +464,29 @@ const lineOf = (e) => (e.type === 'income' ? '128' : e.isAsset ? '114' : CAT_LIN
 const titleOf = (e) => e.note || (e.type === 'income' ? 'Cash payment' : e.category || 'Expense');
 const catLabel = (e) => (e.type === 'income' ? 'Income · 128' : e.isAsset ? 'Equipment · 114' : `${e.category || 'Other'} · ${lineOf(e)}`);
 
-// ── Sample data (same shape the server will return in step 3) ──
-// receiptNo: permanent per-year number, given once when the photo is uploaded ("R-26-0001").
-function sample() {
-  let s = 20261209;
-  const r = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const pick = (a) => a[Math.floor(r() * a.length)];
-  const between = (a, b) => a + r() * (b - a);
-  const clients = ['Caren — manicure', 'Lisa — eyebrows', 'Niamh — gel nails', 'Siobhan — pedicure', 'Gráinne — lash lift', 'Emma — nail art', '', ''];
-  const pool = [['Motor & Travel', 'Petrol — Circle K', 38, 72], ['Motor & Travel', 'Parking — city centre', 5, 12], ['Materials & Stock', 'Gel polish — Sally Beauty', 24, 88], ['Materials & Stock', 'Nail tips & files', 14, 39], ['Repairs & Small Tools', 'Cuticle nippers', 16, 34], ['Other', 'Instagram promotion', 15, 30]];
-  const monthly = [['Rent', 'Salon chair rent', 450], ['Utilities, Phone & Internet', 'Vodafone mobile', 35], ['Utilities, Phone & Internet', 'Eir broadband', 45], ['Other', 'Bank fees — AIB', 6.5]];
-  const oneOff = [['2026-02-14', 'Other', 'Public liability insurance', 280, false], ['2026-03-12', 'Equipment', 'UV/LED nail lamp', 320, true], ['2026-03-20', 'Professional Fees', 'Accountant — tax consultation', 150, false], ['2026-07-18', 'Subcontractors', 'Cover nail technician — Emma', 120, false], ['2026-09-05', 'Equipment', 'Laptop — MacBook Air', 1149, true]];
-  const entries = [], days = [];
-  let id = 0, lastMonth = -1;
-  const end = new Date(2026, 11, 9), closedBefore = new Date(2026, 11, 8);
-  for (let d = new Date(2026, 0, 1); d <= end; d.setDate(d.getDate() + 1)) {
-    const k = keyOf(d), m = d.getMonth(), dd = d.getDate();
-    if (d.getDay() === 0) { days.push({ date: k, status: 'day_off', confirmed: true }); continue; }
-    if (m === 7 && dd >= 10 && dd <= 22) { days.push({ date: k, status: 'holiday', confirmed: true }); continue; }
-    const x = r();
-    if (x < 0.025) { days.push({ date: k, status: 'sick', confirmed: true }); continue; }
-    if (x < 0.07) { days.push({ date: k, status: 'day_off', confirmed: true }); continue; }
-    const add = (type, amount, note, category, isAsset, receipt) => entries.push({ id: 'e' + ++id, date: k, type, amount: Math.round(amount * 100) / 100, note, category: category || null, isAsset: !!isAsset, receipt: !!receipt });
-    if (m !== lastMonth) { lastMonth = m; monthly.forEach(([c, n, a]) => add('expense', a, n, c, false, r() < 0.9)); }
-    while (oneOff.length && oneOff[0][0] <= k) { const [, c, n, a, asset] = oneOff.shift(); add('expense', a, n, c, asset, true); }
-    const n = 1 + Math.floor(r() * 4);
-    for (let i = 0; i < n; i++) add('income', Math.round(between(25, 85) / 5) * 5, pick(clients));
-    if (r() < 0.24) { const [c, nm, a, b] = pick(pool); add('expense', between(a, b), nm, c, false, r() < 0.82); }
-    days.push({ date: k, status: 'worked', confirmed: d < closedBefore });
-  }
-  const seq = {};
-  for (const e of entries) {
-    if (!e.receipt) { e.receiptNo = null; continue; }
-    const yy = e.date.slice(2, 4);
-    seq[yy] = (seq[yy] || 0) + 1;
-    e.receiptNo = `R-${yy}-${pad(seq[yy], 4)}`;
-  }
-  return { owner: { firstName: 'Aoife', lastName: 'Murphy' }, period: { from: '2026-01-01', to: '2026-12-31', label: 'Tax year 2026' }, expiresAt: '2027-01-08', recordsTo: '2026-12-09', entries, days };
+// ── Server: Edge Function share-open (Supabase). The token lives in the URL fragment
+// (#…), which browsers never send to any server; the password is checked server-side.
+const API = 'https://wxewhlscnxsxmtsnzlpj.supabase.co/functions/v1/share-open';
+const TOKEN = (() => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } })();
+const TOKEN_OK = /^[A-Za-z0-9_-]{43}$/.test(TOKEN);
+async function openShare(password) {
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token: TOKEN, password }),
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+  });
+  let body = {};
+  try { body = await res.json(); } catch {}
+  return { status: res.status, body };
 }
 
 // ── Model ──
 let M = null;
 function build(data) {
   // Chronological; inside a day income first, then expenses (stable keeps entry order).
-  const all = data.entries.map((e) => ({ ...e, c: Math.round(e.amount * 100) }))
+  const all = data.entries.map((e) => ({ ...e, c: Math.round(e.amount * 100), receiptNo: e.receiptType ? e.receiptNo || 'Receipt' : null }))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.type === b.type ? 0 : a.type === 'income' ? -1 : 1)));
   for (const e of all) e.h = [e.receiptNo || '', titleOf(e), e.category || '', e.type, lineOf(e), (e.c / 100).toFixed(2), money(e.c), fmtLong(e.date), fmtDay(e.date)].join(' ').toLowerCase();
   const byId = new Map(all.map((e) => [e.id, e]));
@@ -547,7 +539,7 @@ function renderTop() {
     <div class="c"><div class="k">Equipment</div><div class="v n num">${money(tq)}</div><div class="s">${eq.length} ${eq.length === 1 ? 'item' : 'items'} · line 114</div></div>`;
   const worked = data.days.filter((d) => d.status === 'worked').length;
   const ex = all.filter((e) => e.type === 'expense');
-  $('#facts').innerHTML = `<span>Days worked <b>${worked}</b></span><span>Receipts attached <b>${rcp.length} of ${ex.length}</b> expenses</span><span>Link expires <b>${esc(fmtLong(data.expiresAt))}</b></span>`;
+  $('#facts').innerHTML = `<span>Days worked <b>${worked}</b></span><span>Receipts attached <b>${rcp.length} of ${ex.length}</b> expenses</span><span>${data.expiresAt ? `Link expires <b>${esc(fmtLong(keyOf(new Date(data.expiresAt))))}</b>` : 'Link works <b>until the owner deletes it</b>'}</span>`;
 
   $('#f11').innerHTML = LINES.map((l) => {
     const rows = l.income ? inc : exp.filter((e) => lineOf(e) === l.line);
@@ -678,18 +670,31 @@ function setSelMode(on) {
   renderGallery();
 }
 
-// Sample photo. The live page shows the real photo (<img> from a short-lived link).
-function receiptImage(e) {
-  const lines = [0, 1, 2, 3].map((i) => `<rect x="34" y="${128 + i * 22}" width="${120 - i * 14}" height="8" rx="4" fill="#D9DEE4"/><rect x="${196 - (i % 2) * 8}" y="${128 + i * 22}" width="${30 + (i % 2) * 8}" height="8" rx="4" fill="#D9DEE4"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" role="img" aria-label="Receipt image">
-    <path d="M14 8h232v312l-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8z" fill="#fff" stroke="#E2E7EB"/>
-    <text x="130" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#161935">${esc(titleOf(e).split(' — ').pop().toUpperCase().slice(0, 24))}</text>
-    <text x="130" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#6B7480">${esc(fmtLong(e.date))}</text>
-    <line x1="34" y1="100" x2="226" y2="100" stroke="#C9D0D8" stroke-dasharray="4 4"/>${lines}
-    <line x1="34" y1="232" x2="226" y2="232" stroke="#C9D0D8" stroke-dasharray="4 4"/>
-    <text x="34" y="262" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#161935">TOTAL</text>
-    <text x="226" y="262" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#161935">${esc(money(e.c))}</text>
-    <text x="130" y="296" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#A3ABB4">Sample image</text></svg>`;
+// Real receipt: photo (<img> from a short-lived signed link) or a PDF tile.
+const PDF_ICON = '<svg width="44" height="54" viewBox="0 0 44 54" fill="none" aria-hidden="true"><path d="M4 2h26l12 12v36a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C9D0D8" stroke-width="2"/><path d="M30 2v12h12" stroke="#C9D0D8" stroke-width="2"/><rect x="7" y="30" width="30" height="13" rx="3" fill="#C90E0E"/><text x="22" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text></svg>';
+function receiptImage(e, eager) {
+  if (e.receiptType === 'pdf') return `<span class="pdft">${PDF_ICON}<span>PDF receipt</span></span>`;
+  if (!e.receiptUrl) return '<span class="noimg">Image unavailable</span>';
+  return `<img src="${esc(e.receiptUrl)}" alt="${esc(`Receipt ${e.receiptNo}`)}"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer" />`;
+}
+
+// Photo links live 60 minutes. Past ~50 minutes (or when a photo fails to load) we quietly
+// ask the server for fresh ones with the password already entered.
+const FRESH_MS = 50 * 60 * 1000;
+let PW = '', loadedAt = 0, refreshing = null;
+function fresh() {
+  if (Date.now() - loadedAt < FRESH_MS) return Promise.resolve(true);
+  if (!refreshing) {
+    refreshing = openShare(PW).then(({ status, body }) => {
+      if (status === 410) { showGone(); return false; }
+      if (status !== 200) return false;
+      for (const e of body.entries) { const m = M.byId.get(e.id); if (m) m.receiptUrl = e.receiptUrl; }
+      loadedAt = Date.now();
+      if (tab === 'rcp') renderGallery();
+      return true;
+    }).catch(() => false).finally(() => { refreshing = null; });
+  }
+  return refreshing;
 }
 
 // ── Receipt viewer: prev/next through the list it was opened from ──
@@ -706,7 +711,10 @@ function showViewer() {
   const e = M.byId.get(V.list[V.i]);
   $('#rch').textContent = `${e.receiptNo} · ${titleOf(e)}`;
   $('#rcs').textContent = `${fmtLong(e.date)} · ${money(e.c)} · ${catLabel(e)}`;
-  $('#rcp').innerHTML = receiptImage(e);
+  $('#rcp').innerHTML = e.receiptType === 'pdf'
+    ? `<span class="pdft">${PDF_ICON}<span>PDF receipt</span>${e.receiptUrl ? `<a class="btn navy" href="${esc(e.receiptUrl)}" target="_blank" rel="noopener noreferrer">Open PDF</a>` : ''}</span>`
+    : receiptImage(e, true);
+  $('#vprint').hidden = e.receiptType === 'pdf'; // a PDF is printed from its own tab (Open PDF)
   $('#vpos').textContent = V.list.length > 1 ? `${V.i + 1} of ${V.list.length}` : '';
   $('#vprev').disabled = V.i === 0;
   $('#vnext').disabled = V.i === V.list.length - 1;
@@ -752,12 +760,20 @@ function printReport() {
   try { window.print(); } catch { toast('Printing is blocked here. Use your browser menu: File → Print.'); }
 }
 // Two receipts per A4 page, each with its number, date, description and amount.
-function printReceipts(ids) {
+async function printReceipts(ids) {
+  await fresh();
   const es = ids.map((id) => M.byId.get(id)).filter(Boolean).sort((a, b) => (a.receiptNo < b.receiptNo ? -1 : 1));
   const pages = [];
   for (let i = 0; i < es.length; i += 2) pages.push(es.slice(i, i + 2));
-  $('#pr').innerHTML = pages.map((p) => `<section class="prp">${p.map((e) => `<figure class="pri"><div class="primg">${receiptImage(e)}</div>
+  $('#pr').innerHTML = pages.map((p) => `<section class="prp">${p.map((e) => `<figure class="pri"><div class="primg">${e.receiptType === 'pdf' ? `<span class="pdft">${PDF_ICON}<span>PDF receipt: open it from the Receipts tab and print it separately</span></span>` : receiptImage(e, true)}</div>
     <figcaption><span><b>${esc(e.receiptNo)}</b> · ${esc(fmtLong(e.date))} · ${esc(titleOf(e))}<br><span class="muted">${esc(catLabel(e))}</span></span><b class="num">${money(e.c)}</b></figcaption></figure>`).join('')}</section>`).join('');
+  // Photos must finish loading before the print dialog takes its snapshot.
+  const imgs = [...$('#pr').querySelectorAll('img')];
+  if (imgs.some((i) => !i.complete)) toast('Preparing receipts for printing…');
+  await Promise.race([
+    Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((ok) => { i.onload = i.onerror = ok; })))),
+    new Promise((ok) => setTimeout(ok, 15000)),
+  ]);
   document.body.classList.add('pr-mode');
   document.title = fileBase(es.length === 1 ? es[0].receiptNo : 'Receipts');
   try { window.print(); } catch { document.body.classList.remove('pr-mode'); toast('Printing is blocked here. Use your browser menu: File → Print.'); }
@@ -800,20 +816,49 @@ function setTab(t) {
   $('#t-rcp').setAttribute('aria-selected', String(t === 'rcp'));
   $('#v-rec').hidden = t !== 'rec';
   $('#v-rcp').hidden = t !== 'rcp';
-  if (t === 'rcp') renderGallery();
+  if (t === 'rcp') { renderGallery(); fresh(); }
 }
 
 // ── Events ──
-$('#gexp').textContent = fmtLong('2027-01-08');
+function showGone() {
+  M = null;
+  $('#gform').hidden = true;
+  $('#gone').hidden = false;
+  $('#gate').hidden = false;
+  $('#report').hidden = true;
+  $('#acts').hidden = true;
+  $('#ov').hidden = true;
+}
+if (!TOKEN_OK) showGone();
 $('#eye').addEventListener('click', () => {
   const pw = $('#pw'), show = pw.type === 'password';
   pw.type = show ? 'text' : 'password';
   $('#eye').textContent = show ? 'Hide' : 'Show';
 });
-$('#gform').addEventListener('submit', (ev) => {
+let opening = false;
+$('#gform').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  if (!$('#pw').value.trim()) { $('#gerr').textContent = 'Enter the password you received.'; $('#pw').focus(); return; }
-  M = build(sample());
+  if (opening) return;
+  const pw = $('#pw').value.trim();
+  if (!pw) { $('#gerr').textContent = 'Enter the password you received.'; $('#pw').focus(); return; }
+  const btn = $('#gform button[type="submit"]');
+  opening = true; btn.disabled = true; btn.textContent = 'Opening…'; $('#gerr').textContent = '';
+  let res;
+  try { res = await openShare(pw); } catch { res = { status: 0, body: {} }; }
+  opening = false; btn.disabled = false; btn.textContent = 'Open records';
+  const { status, body } = res;
+  if (status === 410) { showGone(); return; }
+  if (status === 429) { $('#gerr').textContent = `Too many wrong attempts. Try again in ${body.retryAfterMin || 15} minutes.`; return; }
+  if (status === 401) {
+    const n = body.attemptsLeft;
+    $('#gerr').textContent = n > 1 ? `Wrong password. ${n} attempts left before a 15-minute pause.` : 'Wrong password. One more wrong attempt pauses this link for 15 minutes.';
+    $('#pw').select();
+    return;
+  }
+  if (status !== 200 || !Array.isArray(body.entries)) { $('#gerr').textContent = "Couldn't open the records. Check your connection and try again."; return; }
+  PW = pw; loadedAt = Date.now();
+  $('#pw').value = '';
+  M = build(body);
   renderTop();
   renderMonths();
   $('#gate').hidden = true;
@@ -825,18 +870,18 @@ $('#t-rec').addEventListener('click', () => setTab('rec'));
 $('#t-rcp').addEventListener('click', () => setTab('rcp'));
 $('#months').addEventListener('click', (ev) => {
   const rc = ev.target.closest('.rc');
-  if (rc) { openViewer(receiptIds(), rc.dataset.id, rc); return; }
+  if (rc) { fresh().then(() => openViewer(receiptIds(), rc.dataset.id, rc)); return; }
   const mh = ev.target.closest('.mh');
   if (mh) { toggleMonth(mh.parentElement); return; }
   const day = ev.target.closest('.day');
   if (day) toggleDay(day.parentElement);
 });
-$('#eqt').addEventListener('click', (ev) => { const rc = ev.target.closest('.rc'); if (rc) openViewer(receiptIds(), rc.dataset.id, rc); });
+$('#eqt').addEventListener('click', (ev) => { const rc = ev.target.closest('.rc'); if (rc) fresh().then(() => openViewer(receiptIds(), rc.dataset.id, rc)); });
 let rqT = 0;
 $('#rq').addEventListener('input', () => { clearTimeout(rqT); rqT = setTimeout(() => searchRecords($('#rq').value), 120); });
 $('#results').addEventListener('click', (ev) => {
   const rc = ev.target.closest('.rc');
-  if (rc) { openViewer(receiptIds(), rc.dataset.id, rc); return; }
+  if (rc) { fresh().then(() => openViewer(receiptIds(), rc.dataset.id, rc)); return; }
   const tr = ev.target.closest('tr[data-id]');
   if (tr) jumpTo(tr.dataset.id);
 });
@@ -874,7 +919,7 @@ $('#grid').addEventListener('click', (ev) => {
     $('#gprint').textContent = G.sel.size ? `Print selected (${G.sel.size})` : 'Print selected';
     return;
   }
-  openViewer(G.list.map((e) => e.id), id, card);
+  fresh().then(() => openViewer(G.list.map((e) => e.id), id, card));
 });
 
 $('#print').addEventListener('click', () => {
@@ -894,10 +939,22 @@ $('#rcx').addEventListener('click', closeViewer);
 $('#vprev').addEventListener('click', () => step(-1));
 $('#vnext').addEventListener('click', () => step(1));
 $('#vprint').addEventListener('click', () => { const id = V.list[V.i]; closeViewer(); printReceipts([id]); });
-$('#vdl').addEventListener('click', () => {
-  const e = M.byId.get(V.list[V.i]);
-  try { download(new Blob([receiptImage(e)], { type: 'image/svg+xml' }), `${e.receiptNo}.svg`); } catch { toast('Download was blocked here.'); }
+$('#vdl').addEventListener('click', async () => {
+  await fresh();
+  const e = M && M.byId.get(V.list[V.i]);
+  if (!e || !e.receiptUrl) { toast('This file is not available right now.'); return; }
+  try {
+    const blob = await (await fetch(e.receiptUrl)).blob();
+    const ext = e.receiptType === 'pdf' ? 'pdf' : /png/.test(blob.type) ? 'png' : /heic/.test(blob.type) ? 'heic' : 'jpg';
+    download(blob, `${e.receiptNo}.${ext}`);
+  } catch { window.open(e.receiptUrl, '_blank', 'noopener'); }
 });
+// An expired photo link → fetch fresh links once, then redraw what is on screen.
+document.addEventListener('error', (ev) => {
+  if (ev.target.tagName !== 'IMG' || !M || Date.now() - loadedAt < 5 * 60 * 1000) return;
+  loadedAt = 0;
+  fresh().then((ok) => { if (ok && !$('#ov').hidden) showViewer(); });
+}, true);
 $('#ov').addEventListener('click', (ev) => { if (ev.target === $('#ov')) closeViewer(); });
 document.addEventListener('keydown', (ev) => {
   if ($('#ov').hidden) return;
