@@ -53,9 +53,8 @@ a.btn{text-decoration:none}
 .gcard .lead{color:var(--muted);margin:8px 0 22px}
 .gcard label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:8px}
 .pwrow{position:relative}
-.pwrow input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 76px 0 16px;font:600 17px var(--font);letter-spacing:.06em;color:var(--navy);background:#fff}
+.pwrow input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:600 17px var(--font);letter-spacing:.06em;color:var(--navy);background:#fff}
 .pwrow input:focus,.field:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--green-dim)}
-.eye{position:absolute;right:6px;top:6px;height:42px;padding:0 12px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;border-radius:10px}
 .err{min-height:22px;color:var(--red);font-size:14px;margin:8px 0 6px}
 .gcard .btn{width:100%;height:52px;font-size:16px}
 .gcard .small{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
@@ -325,8 +324,7 @@ tr.hit td{animation:hit 2.2s ease}
     <p class="lead">These bookkeeping records were shared with you through ReadyFOR11. Enter the password you received together with the link.</p>
     <label for="pw">Password</label>
     <div class="pwrow">
-      <input id="pw" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TQ7-M4X-9RA" />
-      <button class="eye" id="eye" type="button">Show</button>
+      <input id="pw" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="TQ7-M4X-9RA" />
     </div>
     <p class="err" id="gerr" role="alert"></p>
     <button class="btn" type="submit">Open records</button>
@@ -830,11 +828,6 @@ function showGone() {
   $('#ov').hidden = true;
 }
 if (!TOKEN_OK) showGone();
-$('#eye').addEventListener('click', () => {
-  const pw = $('#pw'), show = pw.type === 'password';
-  pw.type = show ? 'text' : 'password';
-  $('#eye').textContent = show ? 'Hide' : 'Show';
-});
 let opening = false;
 $('#gform').addEventListener('submit', async (ev) => {
   ev.preventDefault();
