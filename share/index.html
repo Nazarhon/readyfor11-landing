@@ -828,17 +828,35 @@ function showGone() {
   $('#ov').hidden = true;
 }
 if (!TOKEN_OK) showGone();
-// Пароль: только латиница/цифры/дефис, сразу заглавными (как в выданном пароле).
+// Пароль: только латиница/цифры, сразу заглавными, дефисы ставятся сами —
+// как в выданном пароле (TQ7-M4X-9RA). Сервер дефисы не учитывает.
 // Кириллица и прочие символы не вводятся; курсор остаётся на месте.
+const PW_LEN = 9;
+const pwRaw = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const pwFormat = (raw) => raw.slice(0, PW_LEN).replace(/(.{3})(?=.)/g, '$1-');
+// позиция курсора в отформатированной строке после n символов пароля
+const pwCaret = (n) => (n === 0 ? 0 : n + Math.floor((n - 1) / 3));
+function pwSet(el, raw, n) {
+  el.value = pwFormat(raw);
+  const c = pwCaret(Math.min(n, PW_LEN, raw.length));
+  el.setSelectionRange(c, c);
+}
 $('#pw').addEventListener('input', () => {
   const el = $('#pw'), v = el.value;
   const pos = el.selectionStart ?? v.length;
-  const clean = (t) => t.toUpperCase().replace(/[^A-Z0-9-]/g, '');
-  const next = clean(v);
-  if (next === v) return;
-  const caret = clean(v.slice(0, pos)).length;
-  el.value = next;
-  el.setSelectionRange(caret, caret);
+  const raw = pwRaw(v);
+  if (pwFormat(raw) === v) return;
+  pwSet(el, raw, pwRaw(v.slice(0, pos)).length);
+});
+// Backspace сразу за дефисом удаляет символ перед дефисом (иначе дефис
+// «возвращается» и стирание стоит на месте).
+$('#pw').addEventListener('keydown', (e) => {
+  const el = $('#pw'), v = el.value, pos = el.selectionStart;
+  if (e.key !== 'Backspace' || pos !== el.selectionEnd || pos < 2 || v[pos - 1] !== '-') return;
+  e.preventDefault();
+  const n = pwRaw(v.slice(0, pos)).length; // символов до курсора
+  const raw = pwRaw(v);
+  pwSet(el, raw.slice(0, n - 1) + raw.slice(n), n - 1);
 });
 let opening = false;
 $('#gform').addEventListener('submit', async (ev) => {
