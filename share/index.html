@@ -459,8 +459,10 @@ const LINES = [
 const CAT_LINE = {};
 LINES.forEach((l) => (l.cats || []).forEach((c) => (CAT_LINE[c] = l.line)));
 const lineOf = (e) => (e.type === 'income' ? '128' : e.isAsset ? '114' : CAT_LINE[e.category] || '143');
-const titleOf = (e) => e.note || (e.type === 'income' ? 'Cash payment' : e.category || 'Expense');
-const catLabel = (e) => (e.type === 'income' ? 'Income · 128' : e.isAsset ? 'Equipment · 114' : `${e.category || 'Other'} · ${lineOf(e)}`);
+// Cash / Card — only for income, only when the server sends it (2026-12-15).
+const payLabel = (e) => (e.type === 'income' && e.paymentType ? (e.paymentType === 'card' ? 'Card' : 'Cash') : '');
+const titleOf = (e) => e.note || (e.type === 'income' ? (e.paymentType === 'card' ? 'Card payment' : 'Cash payment') : e.category || 'Expense');
+const catLabel = (e) => (e.type === 'income' ? `Income · 128${payLabel(e) ? ' · ' + payLabel(e) : ''}` : e.isAsset ? 'Equipment · 114' : `${e.category || 'Other'} · ${lineOf(e)}`);
 
 // ── Server: Edge Function share-open (Supabase). The token lives in the URL fragment
 // (#…), which browsers never send to any server; the password is checked server-side.
@@ -486,7 +488,7 @@ function build(data) {
   // Chronological; inside a day income first, then expenses (stable keeps entry order).
   const all = data.entries.map((e) => ({ ...e, c: Math.round(e.amount * 100), receiptNo: e.receiptType ? e.receiptNo || 'Receipt' : null }))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.type === b.type ? 0 : a.type === 'income' ? -1 : 1)));
-  for (const e of all) e.h = [e.receiptNo || '', titleOf(e), e.category || '', e.type, lineOf(e), (e.c / 100).toFixed(2), money(e.c), fmtLong(e.date), fmtDay(e.date)].join(' ').toLowerCase();
+  for (const e of all) e.h = [e.receiptNo || '', titleOf(e), e.category || '', e.type, payLabel(e), lineOf(e), (e.c / 100).toFixed(2), money(e.c), fmtLong(e.date), fmtDay(e.date)].join(' ').toLowerCase();
   const byId = new Map(all.map((e) => [e.id, e]));
   const inc = all.filter((e) => e.type === 'income');
   const exp = all.filter((e) => e.type === 'expense' && !e.isAsset);
@@ -530,8 +532,13 @@ function renderTop() {
   $('#psub').textContent = `${name} · ${fmtLong(data.period.from)} – ${fmtLong(data.period.to)} · records up to ${fmtLong(data.recordsTo)}`;
   $('#rcount').textContent = rcp.length;
   const ti = sum(inc), te = sum(exp), tq = sum(eq);
+  // Cash / Card split under Income — only if the server sent payment types.
+  const hasPay = inc.some((e) => e.paymentType);
+  const split = hasPay
+    ? `<br>Cash <b class="num">${money(sum(inc.filter((e) => e.paymentType !== 'card')))}</b> · Card <b class="num">${money(sum(inc.filter((e) => e.paymentType === 'card')))}</b>`
+    : '';
   $('#cards').innerHTML = `
-    <div class="c"><div class="k">Income</div><div class="v g num">${money(ti)}</div><div class="s">${inc.length} income records</div></div>
+    <div class="c"><div class="k">Income</div><div class="v g num">${money(ti)}</div><div class="s">${inc.length} income records${split}</div></div>
     <div class="c"><div class="k">Expenses</div><div class="v r num">${money(te)}</div><div class="s">Excluding equipment</div></div>
     <div class="c hl"><div class="k">Net profit</div><div class="v num">${signed(ti - te)}</div><div class="s">Before capital allowances</div></div>
     <div class="c"><div class="k">Equipment</div><div class="v n num">${money(tq)}</div><div class="s">${eq.length} ${eq.length === 1 ? 'item' : 'items'} · line 114</div></div>`;
@@ -786,11 +793,11 @@ const csvCell = (v) => {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 function buildCSV() {
-  const head = ['Date', 'Type', 'Description', 'Category', 'Form 11 line', 'In (EUR)', 'Out (EUR)', 'Receipt no.'];
+  const head = ['Date', 'Type', 'Payment', 'Description', 'Category', 'Form 11 line', 'In (EUR)', 'Out (EUR)', 'Receipt no.'];
   const rows = M.all.map((e) => {
     const inc = e.type === 'income';
     const amt = (e.c / 100).toFixed(2);
-    return [e.date, inc ? 'Income' : e.isAsset ? 'Equipment' : 'Expense', titleOf(e), inc ? '' : e.category || '', lineOf(e), inc ? amt : '', inc ? '' : amt, e.receiptNo || ''];
+    return [e.date, inc ? 'Income' : e.isAsset ? 'Equipment' : 'Expense', payLabel(e), titleOf(e), inc ? '' : e.category || '', lineOf(e), inc ? amt : '', inc ? '' : amt, e.receiptNo || ''];
   });
   // BOM: Excel opens UTF-8 (Gráinne, €) correctly only with it.
   return '﻿' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
