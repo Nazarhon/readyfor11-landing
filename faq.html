@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Common questions | ReadyFOR11</title>
+<meta name="description" content="Form 11, accountants, PAYE jobs, cancelling, and where your data is stored: short answers about ReadyFOR11." />
+<link rel="canonical" href="https://readyfor11.ie/faq.html" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="legal.css" />
+<link rel="stylesheet" href="menu.css" />
+<style>
+:root { --muted: #6B7480; }
+/* FAQ (native details/summary: works without JS) */
+.faq { margin: 28px 0 36px; display: grid; gap: 12px; }
+.qa { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.qa summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--navy);
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex: none; font-size: 26px; font-weight: 400; line-height: 1; color: var(--green); transition: transform .2s ease; }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa p { padding: 0 24px 22px; font-size: 16px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .qa summary::after { transition: none; } }
+.qa p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="index.html" aria-label="ReadyFOR11 home"><img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" /></a>
+    <div class="nav-right">
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="More">
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact us</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a href="index.html" class="back">← Back to home</a>
+  <h1>Common questions</h1>
+  <div class="faq">
+      <details class="qa">
+        <summary>Does ReadyFOR11 file my tax return for me?</summary>
+        <p>No, you file it yourself on ROS, Revenue's online service. ReadyFOR11 gets your business figures ready, line by line, so you can copy them into Form&nbsp;11.</p>
+      </details>
+      <details class="qa">
+        <summary>Do I need an accountant?</summary>
+        <p>Not to use the app. Many sole traders file Form&nbsp;11 themselves, and that is what ReadyFOR11 is built for. If your situation is unusual, it's worth checking with Revenue or an accountant. You can send them a private link to your records.</p>
+      </details>
+      <details class="qa">
+        <summary>Is the tax figure exact?</summary>
+        <p>It's an estimate, based on what you enter and on Ireland's published tax rates. The final figure is always worked out by Revenue on ROS.</p>
+      </details>
+      <details class="qa">
+        <summary>What if I also have a PAYE job?</summary>
+        <p>You can still use ReadyFOR11 for your self-employed work. The estimate covers your business income only. Your PAYE job or your spouse's income isn't included, so your real bill will be higher.</p>
+      </details>
+      <details class="qa">
+        <summary>How do I cancel?</summary>
+        <p>In your App Store account settings, any time. Cancel at least 24 hours before the 14-day free trial ends and you pay nothing.</p>
+      </details>
+      <details class="qa">
+        <summary>Where is my data stored?</summary>
+        <p>Your records and receipts are stored in the European Union, in Frankfurt, Germany. No ads, no tracking, and we never sell your data. You can delete your account and everything in it from the app.</p>
+      </details>
+      <details class="qa">
+        <summary>Is there an Android version?</summary>
+        <p>ReadyFOR11 comes to iPhone first. An Android version is planned, but we don't have a date yet.</p>
+      </details>
+  </div>
+  <p>Still have a question? <a href="contact.html">Contact us</a>.</p>
+</main>
+
+<footer>
+  <div class="foot">
+    <a href="index.html"><img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" /></a>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@readyfor11.ie">support@readyfor11.ie</a>
+    </div>
+    <div>© 2026 ReadyFOR11 · Made in Ireland</div>
+  </div>
+</footer>
+
+<script>
+  // Menu: close on outside tap, Escape, or after choosing a link.
+  (function () {
+    var m = document.querySelector('.menu');
+    if (!m) return;
+    document.addEventListener('click', function (e) { if (m.open && !m.querySelector('summary').contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Header menu (all pages except share). Native details/summary: opens without JS. */
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.menu { position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover, .menu[open] summary { background: rgba(255,255,255,0.12); }
+.menu summary span { width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+.menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu[open] summary span:nth-child(2) { opacity: 0; }
+.menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu nav {
+  position: absolute; right: 0; top: 54px; min-width: 220px; padding: 8px;
+  background: #fff; border: 1px solid #E2E7EB; border-radius: 18px; box-shadow: 0 20px 50px rgba(22,25,53,0.22);
+}
+.menu nav a { display: block; padding: 13px 16px; border-radius: 12px; font-size: 16px; font-weight: 600; color: #161935; text-decoration: none; }
+.menu nav a:hover { background: #F4F6FA; }
+@media (prefers-reduced-motion: reduce) { .menu summary span { transition: none; } }

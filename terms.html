@@ -8,13 +8,24 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="stylesheet" href="fonts.css" />
 <link rel="stylesheet" href="legal.css" />
+<link rel="stylesheet" href="menu.css" />
 </head>
 <body>
 
 <header class="site">
   <div class="nav">
     <a href="index.html" aria-label="ReadyFOR11 home"><img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" /></a>
-    <a href="index.html#join" class="btn">Join the waitlist</a>
+    <div class="nav-right">
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="More">
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact us</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -78,5 +89,14 @@
   </div>
 </footer>
 
+<script>
+  // Menu: close on outside tap, Escape, or after choosing a link.
+  (function () {
+    var m = document.querySelector('.menu');
+    if (!m) return;
+    document.addEventListener('click', function (e) { if (m.open && !m.querySelector('summary').contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  })();
+</script>
 </body>
 </html>

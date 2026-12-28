@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact us | ReadyFOR11</title>
+<meta name="description" content="Questions or ideas about ReadyFOR11? Email support@readyfor11.ie." />
+<link rel="canonical" href="https://readyfor11.ie/contact.html" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="legal.css" />
+<link rel="stylesheet" href="menu.css" />
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="index.html" aria-label="ReadyFOR11 home"><img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" /></a>
+    <div class="nav-right">
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="More">
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact us</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a href="index.html" class="back">← Back to home</a>
+  <h1>Contact us</h1>
+  <p style="font-size:18px;margin:14px 0 26px">Got a question or an idea? Something not working? Write to us.</p>
+  <p><a href="mailto:support@readyfor11.ie" class="btn" style="height:52px;padding:0 26px;font-size:16px">support@readyfor11.ie</a></p>
+  <p style="margin-top:26px">You might find your answer in the <a href="faq.html">FAQ</a>.</p>
+</main>
+
+<footer>
+  <div class="foot">
+    <a href="index.html"><img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" /></a>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@readyfor11.ie">support@readyfor11.ie</a>
+    </div>
+    <div>© 2026 ReadyFOR11 · Made in Ireland</div>
+  </div>
+</footer>
+
+<script>
+  // Menu: close on outside tap, Escape, or after choosing a link.
+  (function () {
+    var m = document.querySelector('.menu');
+    if (!m) return;
+    document.addEventListener('click', function (e) { if (m.open && !m.querySelector('summary').contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  })();
+</script>
+</body>
+</html>

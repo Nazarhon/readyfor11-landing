@@ -24,6 +24,7 @@
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="menu.css" />
 <style>
   /* Single light brand world (matches the app). Layout: centered column, alternating
      white / soft sections, one navy stats band, user-made phone mockups (WebP). */
@@ -69,7 +70,9 @@
   }
   .btn:hover { filter: brightness(1.05); }
   .btn:active { transform: translateY(1px); }
-  .btn-navy { background: var(--navy); }
+  /* Official Apple badge, unmodified. No link until release: then turn span.store into <a href="https://apps.apple.com/app/id6845742704"> */
+  .store { display: inline-block; margin-top: 28px; }
+  .store img { display: block; width: 168px; height: auto; }
   :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 6px; }
 
   /* Header */
@@ -120,15 +123,7 @@
     .js .reveal.from-right { transform: none; }
   }
   .hero .sub { margin-top: 20px; font-size: 19px; color: var(--muted); max-width: 30ch; }
-  .signup { display: flex; gap: 10px; margin-top: 28px; max-width: 440px; flex-wrap: wrap; }
-  .signup input {
-    flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 18px;
-    border: 1.5px solid var(--line); border-radius: 999px; font-family: var(--display);
-    font-size: 16px; color: var(--ink); background: #fff;
-  }
-  .signup input:focus { border-color: var(--navy); outline: none; }
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .ok { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--green); display: none; }
 
   /* Phone mockup (user-made WebP, transparent background) */
   .phone-wrap { display: flex; justify-content: center; }
@@ -183,8 +178,6 @@
   .cta { background: var(--navy); color: #fff; text-align: center; }
   .cta h2 { color: #fff; font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; }
   .cta p { margin-top: 14px; color: rgba(255,255,255,0.78); font-size: 18px; }
-  .cta .signup { margin: 28px auto 0; justify-content: center; }
-  .cta .signup input { background: #fff; border-color: transparent; }
 
   /* Footer */
   footer { background: #0b0d1c; color: rgba(255,255,255,0.7); padding: 40px 0; font-size: 14px; }
@@ -210,7 +203,17 @@
 <header class="site">
   <div class="wrap nav">
     <img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" />
-    <a href="#join" class="btn">Join the waitlist</a>
+    <div class="nav-right">
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="More">
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact us</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -224,12 +227,8 @@
         <span class="rotate-line">Be ready for Form&nbsp;11.</span>
       </h1>
       <p class="sub">Your daily income and expense notebook. It works out your Irish tax as you go and keeps your Form&nbsp;11 ready for October.</p>
-      <form class="signup" data-waitlist>
-        <input type="email" required placeholder="you@example.com" aria-label="Your email" id="email-hero" />
-        <button type="submit" class="btn">Join the waitlist</button>
-      </form>
-      <p class="ok" data-ok>You're on the list. We'll email you the moment we launch.</p>
-      <p class="note">No spam, just one email when we go live. <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Privacy Policy</a>.</p>
+      <span class="store" data-appstore><img src="app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></span>
+      <p class="note">14 days free. Then €8.99 a month or €89.99 a year.</p>
     </div>
     <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
       <img class="phone-img" src="home.webp" width="979" height="2000" alt="ReadyFOR11 home screen showing tax due and daily log" />
@@ -377,37 +376,27 @@
         <li>Photo receipts, kept for 6 years</li>
         <li>Form 11 figures, ready to copy into ROS</li>
       </ul>
-      <a href="#join" class="btn btn-navy" style="margin-top:26px;width:100%">Join the waitlist</a>
+      <span class="store" data-appstore><img src="app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></span>
     </div>
   </div>
 </section>
 
-<!-- CTA / JOIN -->
-<section class="cta" id="join">
+<!-- CTA -->
+<section class="cta" id="download">
   <div class="wrap">
-    <h2 class="reveal blur">Be first in.</h2>
-    <p class="reveal" style="transition-delay:.1s">Join the waitlist and get early access the day we launch.</p>
-    <form class="signup reveal" data-waitlist style="transition-delay:.2s">
-      <input type="email" required placeholder="you@example.com" aria-label="Your email" id="email-cta" />
-      <button type="submit" class="btn">Join the waitlist</button>
-    </form>
-    <p class="ok" data-ok style="color:#fff">You're on the list. We'll email you the moment we launch.</p>
+    <h2 class="reveal blur">Start with today.</h2>
+    <p class="reveal" style="transition-delay:.1s">Log your first day and see your tax. The first 14 days are free.</p>
+    <div class="reveal" style="transition-delay:.2s"><span class="store" data-appstore><img src="app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></span></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
     <img class="brand-logo" src="logo.svg" alt="ReadyFOR11" width="176" height="38" />
-    <div class="links">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:support@readyfor11.ie">support@readyfor11.ie</a>
-    </div>
     <div>© 2026 ReadyFOR11 · Made in Ireland</div>
   </div>
 </footer>
 
-<script src="supabase.min.js"></script>
 <script>
   // Hero headline: fade through three phrases.
   (function () {
@@ -436,49 +425,14 @@
     }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { io.observe(el); });
   })();
-
-  // Waitlist form → Supabase (public key; RLS allows insert only). On the live
-  // site it saves the email; in previews it just confirms.
+</script>
+<script>
+  // Menu: close on outside tap, Escape, or after choosing a link.
   (function () {
-    var SUPABASE_URL = 'https://wxewhlscnxsxmtsnzlpj.supabase.co';
-    var SUPABASE_KEY = 'sb_publishable_hF87CtakUnCEzVbVuJEXLw_1mz6YE7D';
-    var LIVE = /(^|\.)readyfor11\.ie$/.test(location.hostname) || /\.github\.io$/.test(location.hostname);
-    var sb = (LIVE && window.supabase && window.supabase.createClient)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
-
-    async function save(email) {
-      if (!sb) return true; // preview → optimistic confirm
-      try {
-        var res = await sb.from('waitlist').insert({ email: email, source: 'landing' });
-        if (res.error && res.error.code !== '23505') { console.error(res.error); return false; }
-        return true;
-      } catch (err) { console.error(err); return false; }
-    }
-
-    document.querySelectorAll('form[data-waitlist]').forEach(function (form) {
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        var input = form.querySelector('input[type=email]');
-        if (!input || !input.value) return;
-        var btn = form.querySelector('button');
-        var ok = form.parentElement.querySelector('[data-ok]');
-        if (btn) btn.disabled = true;
-        var saved = await save(input.value.trim());
-        if (btn) btn.disabled = false;
-        if (!ok) return;
-        if (saved) {
-          ok.textContent = "You're on the list. We'll email you the moment we launch.";
-          ok.style.color = '';
-          ok.style.display = 'block';
-          form.reset();
-        } else {
-          ok.textContent = "That didn't save. Please check your connection and try again.";
-          ok.style.color = '#ff6b6b';
-          ok.style.display = 'block';
-        }
-      });
-    });
+    var m = document.querySelector('.menu');
+    if (!m) return;
+    document.addEventListener('click', function (e) { if (m.open && !m.querySelector('summary').contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
   })();
 </script>
 </body>
