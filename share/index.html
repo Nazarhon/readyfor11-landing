@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ReadyFOR11 — Shared records</title>
+<title>ReadyFOR11 | Shared records</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="referrer" content="no-referrer" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -519,8 +519,8 @@ function matcher(raw) {
 // ── Render: header, summary, Form 11, equipment ──
 const receiptCell = (e) => (e.receiptNo
   ? `<button class="rc" type="button" data-id="${esc(e.id)}"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>${esc(e.receiptNo)}</button><span class="pno">${esc(e.receiptNo)}</span>`
-  : (e.type === 'income' ? '' : '<span class="none">No receipt</span><span class="pno">—</span>'));
-const inOut = (cents, sign, cls) => (cents ? `<span class="${cls}">${sign}${money(cents)}</span>` : '<span class="dash">—</span>');
+  : (e.type === 'income' ? '' : '<span class="none">No receipt</span><span class="pno">–</span>'));
+const inOut = (cents, sign, cls) => (cents ? `<span class="${cls}">${sign}${money(cents)}</span>` : '<span class="dash">–</span>');
 const chev = () => `<svg class="chev" width="14" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg>`;
 
 function renderTop() {

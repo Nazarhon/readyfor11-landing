@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ReadyFOR11 — Irish tax, sorted</title>
+<title>ReadyFOR11: Irish tax, sorted</title>
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="stylesheet" href="fonts.css" />
@@ -142,6 +142,18 @@
   .step h3 { font-size: 20px; font-weight: 700; }
   .step p { margin-top: 10px; color: var(--muted); font-size: 16px; }
 
+  /* Form 11 figures */
+  .form11-img { width: 400px; max-width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 48px rgba(22,25,53,0.22)); }
+  .fine { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 60ch; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .feature .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--navy); color: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .feature .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { font-size: 20px; font-weight: 700; }
+  .feature p { margin-top: 10px; color: var(--muted); font-size: 16px; }
+
   /* Pricing */
   .price-card { background: #fff; border: 1.5px solid var(--line); border-radius: 24px; padding: 34px; max-width: 460px; margin: 36px auto 0; text-align: center; box-shadow: 0 20px 50px rgba(22,25,53,0.08); }
   .price-card .big { font-size: 44px; font-weight: 800; color: var(--navy); }
@@ -171,7 +183,8 @@
     .hero .sub { max-width: none; }
     .phone-wrap { order: 0; margin: 14px 0 0; }
     .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
-    .steps { grid-template-columns: 1fr; }
+    .steps, .features { grid-template-columns: 1fr; }
+    .features { gap: 16px; }
     section { padding: 56px 0; }
   }
 </style>
@@ -200,7 +213,7 @@
         <button type="submit" class="btn">Join the waitlist</button>
       </form>
       <p class="ok" data-ok>You're on the list. We'll email you the moment we launch.</p>
-      <p class="note">Launching soon on iPhone and Android. No spam — one email when we go live. <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Privacy Policy</a>.</p>
+      <p class="note">No spam, just one email when we go live. <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Privacy Policy</a>.</p>
     </div>
     <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
       <img class="phone-img" src="home.webp" width="979" height="2000" alt="ReadyFOR11 home screen showing tax due and daily log" />
@@ -249,7 +262,7 @@
       <div class="step reveal from-right" style="transition-delay:.4s">
         <div class="n">3</div>
         <h3>File with confidence</h3>
-        <p>Your year is organised and ready for Form 11 on ROS, or to hand straight to your accountant.</p>
+        <p>Your year is laid out by Form 11 line. Copy each figure into ROS and file it yourself.</p>
       </div>
     </div>
   </div>
@@ -264,7 +277,62 @@
       <p class="body reveal" style="transition-delay:.16s">ReadyFOR11 estimates your Income Tax, USC and PRSI from your own entries, using Ireland's published tax rates. No more waiting until October to find out. Honest about its limits, too: if you have a PAYE job or a spouse with income, it tells you clearly what the estimate covers.</p>
     </div>
     <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
-      <img class="phone-img" src="reports.webp" width="979" height="2000" alt="ReadyFOR11 tax breakdown: Income Tax, USC and PRSI" />
+      <img class="phone-img" src="reports.webp?v=2" width="947" height="1950" alt="ReadyFOR11 tax breakdown: Income Tax, USC and PRSI" />
+    </div>
+  </div>
+</section>
+
+<!-- FORM 11 FIGURES -->
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow reveal">When it's time to file</div>
+      <h2 class="lead reveal blur">File Form&nbsp;11 yourself.</h2>
+      <p class="body reveal" style="transition-delay:.16s">Your year is added up and laid out line by line, the way Form&nbsp;11 asks for it. Sales, purchases, motor, rent: each figure has its line number and a Copy button. Open ROS, copy, paste, next.</p>
+      <p class="fine reveal" style="transition-delay:.24s">You file on ROS yourself. ReadyFOR11 gets your business figures ready and is not affiliated with Revenue.</p>
+    </div>
+    <div class="phone-wrap reveal from-right" style="transition-delay:.1s">
+      <img class="form11-img" src="form11.webp" width="780" height="1140" alt="Form 11 figures in ReadyFOR11: each line number with its amount and a Copy button" />
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow reveal">What's inside</div>
+    <h2 class="lead reveal blur">One app for your whole tax year.</h2>
+    <div class="features">
+      <div class="feature reveal" style="transition-delay:.1s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+        <h3>Never miss a day</h3>
+        <p>The calendar shows the days you haven't closed, and a reminder comes at the time you choose. Closed your day already? It stays quiet.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.2s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5"/></svg></div>
+        <h3>Receipts that don't fade</h3>
+        <p>Snap a photo or attach a PDF. Every receipt gets its own number and stays with its expense.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.3s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10.5h17M15.5 15h1.5"/></svg></div>
+        <h3>Know what to put aside</h3>
+        <p>See your tax so far, plus an estimate of next year's Preliminary Tax, well before the October deadline.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.1s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19"/></svg></div>
+        <h3>Equipment, worked out</h3>
+        <p>Bought something you'll use for years? The app spreads the cost over 8 years for you, as capital allowances.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.2s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg></div>
+        <h3>Learn it in minutes</h3>
+        <p>A guided tour called How it works walks you through the app step by step. Replay it any time.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.3s">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></div>
+        <h3>An accountant, if you want one</h3>
+        <p>Like a second pair of eyes? Send a private link with a password. Delete it whenever you like.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -287,11 +355,11 @@
       <div class="big">€89.99<small> / year</small></div>
       <div class="alt">or €8.99 / month</div>
       <ul>
-        <li>14 days free — the whole app, no limits</li>
+        <li>14 days free: the whole app, no limits</li>
         <li>Daily income &amp; expense tracking</li>
         <li>Live tax estimate: Income Tax, USC, PRSI</li>
         <li>Photo receipts, kept for 6 years</li>
-        <li>Everything ready for your Form 11</li>
+        <li>Form 11 figures, ready to copy into ROS</li>
       </ul>
       <a href="#join" class="btn btn-navy" style="margin-top:26px;width:100%">Join the waitlist</a>
     </div>
@@ -389,7 +457,7 @@
           ok.style.display = 'block';
           form.reset();
         } else {
-          ok.textContent = "That didn't save — please check your connection and try again.";
+          ok.textContent = "That didn't save. Please check your connection and try again.";
           ok.style.color = '#ff6b6b';
           ok.style.display = 'block';
         }
